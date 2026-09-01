@@ -31,7 +31,7 @@ server {
 
     # Single location block - that's it!
     location / {
-        proxy_pass http://open-notebook:8502;
+        proxy_pass http://synq:8502;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -55,7 +55,7 @@ server {
 
 ```caddy
 notebook.example.com {
-    reverse_proxy open-notebook:8502 {
+    reverse_proxy synq:8502 {
         transport http {
             read_timeout 600s
             write_timeout 600s
@@ -70,10 +70,10 @@ Caddy handles HTTPS automatically. The timeout settings ensure long-running oper
 
 ```yaml
 # Add this to your docker-compose.yml alongside the surrealdb service
-# See full base setup: https://github.com/lfnovo/open-notebook/blob/main/docker-compose.yml
+# See full base setup: https://github.com/Hqzdev/synq/blob/main/docker-compose.yml
 services:
-  open-notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     environment:
       - API_URL=https://notebook.example.com
@@ -137,14 +137,14 @@ API_URL=https://your-domain.com
 
 ## Complete Docker Compose Example
 
-> **Note:** This example only shows the open-notebook and nginx services. You also need a `surrealdb` service. See the [full base docker-compose.yml](https://github.com/lfnovo/open-notebook/blob/main/docker-compose.yml) for the complete setup.
+> **Note:** This example only shows the synq and nginx services. You also need a `surrealdb` service. See the [full base docker-compose.yml](https://github.com/Hqzdev/synq/blob/main/docker-compose.yml) for the complete setup.
 
 ```yaml
 services:
-  open-notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
-    container_name: open-notebook
+    container_name: synq
     environment:
       - API_URL=https://notebook.example.com
       - OPEN_NOTEBOOK_ENCRYPTION_KEY=${OPEN_NOTEBOOK_ENCRYPTION_KEY}
@@ -166,7 +166,7 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./ssl:/etc/nginx/ssl:ro
     depends_on:
-      - open-notebook
+      - synq
     restart: unless-stopped
 ```
 
@@ -212,7 +212,7 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
    - Test API: `curl https://your-domain.com/api/config`
    - Verify authentication works
    - Check long-running operations (podcast generation)
-9. **Monitor logs** regularly: `docker logs open-notebook`
+9. **Monitor logs** regularly: `docker logs synq`
 10. **Don't include `/api` in API_URL** - the system adds this automatically
 
 ## Troubleshooting
@@ -221,7 +221,7 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 
 1. **Check API_URL is set**:
    ```bash
-   docker exec open-notebook env | grep API_URL
+   docker exec synq env | grep API_URL
    ```
 
 2. **Verify reverse proxy reaches container**:
@@ -255,7 +255,7 @@ proxy_set_header Connection 'upgrade';
 ### 502 Bad Gateway
 
 1. Check container is running: `docker ps`
-2. Check container logs: `docker logs open-notebook`
+2. Check container logs: `docker logs synq`
 3. Verify nginx can reach container (same network)
 
 ### Timeout Errors
@@ -277,7 +277,7 @@ proxy_send_timeout 600s;
 
 **Caddy:**
 ```caddy
-reverse_proxy open-notebook:8502 {
+reverse_proxy synq:8502 {
     transport http {
         read_timeout 600s
         write_timeout 600s
@@ -335,7 +335,7 @@ curl https://your-domain.com/api/config
 
 **Step 3: Check Docker logs**
 ```bash
-docker logs open-notebook
+docker logs synq
 
 # Look for:
 # - Frontend startup: "▲ Next.js ready on http://0.0.0.0:8502"
@@ -345,7 +345,7 @@ docker logs open-notebook
 
 **Step 4: Verify environment variable**
 ```bash
-docker exec open-notebook env | grep API_URL
+docker exec synq env | grep API_URL
 
 # Should show:
 # API_URL=https://your-domain.com

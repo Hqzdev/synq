@@ -12,7 +12,7 @@ Image sources are a core research input. Requiring deployment-level configuratio
 
 ## Decision
 
-Docling is part of the standard Open Notebook dependency set through `content-core[docling]`.
+Docling is part of the standard Synq dependency set through `content-core[docling]`.
 
 - Image sources work without an environment flag.
 - JPG and JPEG are explicitly represented in the browser file picker.
@@ -25,4 +25,4 @@ Docling is part of the standard Open Notebook dependency set through `content-co
 - Standard installations can process JPG, JPEG, PNG, TIFF and BMP sources with OCR enabled by default.
 - The Python environment and container image become substantially larger because Docling includes a machine-learning stack.
 - Installation and image-build times increase, but source processing no longer depends on a first-start package download.
-- Air-gapped deployments receive image support when installing from a complete Open Notebook artifact.
+- Air-gapped deployments receive image support when installing from a complete Synq artifact.

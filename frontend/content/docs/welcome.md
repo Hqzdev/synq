@@ -179,7 +179,7 @@ Task: "I need to add or change my AI provider API keys"
 3. Create your first notebook
 4. Start uploading documents!
 
-**Need Help?** Join our [Discord community](https://discord.gg/37XJPXfz2w) or see [Full Documentation](../index.md).
+**Need Help?** Join our [GitHub Discussions](https://github.com/Hqzdev/synq/discussions) or see [Full Documentation](../index.md).
 
 ## Quick-Start Checklist: First 15 Minutes
 

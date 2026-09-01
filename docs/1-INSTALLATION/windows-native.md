@@ -1,6 +1,6 @@
-# Open Notebook Windows Installation Guide (Native, No Docker)
+# Synq Windows Installation Guide (Native, No Docker)
 
-This guide documents how to install and run [Open Notebook](https://github.com/lfnovo/open-notebook) on Windows **natively without Docker or WSL**.
+This guide documents how to install and run [Synq](https://github.com/Hqzdev/synq) on Windows **natively without Docker or WSL**.
 
 ## Who Is This For?
 
@@ -31,8 +31,8 @@ This guide documents how to install and run [Open Notebook](https://github.com/l
 
    ```bash
    cd %USERPROFILE%\Projects  # or your preferred location
-   git clone https://github.com/lfnovo/open-notebook.git
-   cd open-notebook
+   git clone https://github.com/Hqzdev/synq.git
+   cd synq
    uv sync
    cd frontend && npm install && cd ..
    ```
@@ -49,14 +49,14 @@ This guide documents how to install and run [Open Notebook](https://github.com/l
      SURREAL_URL="ws://127.0.0.1:8000/rpc"
      ```
 
-3. **Start the four services**, each in its own terminal, from the `open-notebook` folder.
+3. **Start the four services**, each in its own terminal, from the `synq` folder.
 
-   > Open Notebook does not ship a launcher script — start the services manually as below (or wrap them in your own `.bat`, see [Optional: one-click launcher](#optional-one-click-launcher)).
+   > Synq does not ship a launcher script — start the services manually as below (or wrap them in your own `.bat`, see [Optional: one-click launcher](#optional-one-click-launcher)).
 
    ```batch
-   REM Optional: point Open Notebook at a separate data folder (see Issue 4 below).
+   REM Optional: point Synq at a separate data folder (see Issue 4 below).
    REM Set this in each terminal before running, or skip to use ./data.
-   set DATA_FOLDER=%USERPROFILE%\Projects\open-notebook-data
+   set DATA_FOLDER=%USERPROFILE%\Projects\synq-data
 
    REM Terminal 1 — SurrealDB
    surreal start --user root --pass root --bind 127.0.0.1:8000 rocksdb:%DATA_FOLDER%\surrealdb
@@ -78,31 +78,31 @@ This guide documents how to install and run [Open Notebook](https://github.com/l
 
 ```
 YourProjectsFolder\
-├── open-notebook\           # Source code (git clone)
+├── synq\           # Source code (git clone)
 │   ├── .venv\               # Python virtual environment (created by uv)
 │   ├── frontend\            # Next.js frontend
 │   ├── commands\            # Worker command modules
 │   └── .env                 # Your configuration
-├── open-notebook-data\      # Data storage (SEPARATE from code!)
+├── synq-data\      # Data storage (SEPARATE from code!)
 │   ├── surrealdb\           # Database files
 │   ├── uploads\             # Uploaded documents
 │   └── sqlite-db\           # LangGraph checkpoints
-└── start-open-notebook.bat  # Optional launcher you create yourself (see below)
+└── start-synq.bat  # Optional launcher you create yourself (see below)
 ```
 
 **Why separate data folder?** Prevents accidental data loss when updating/reinstalling code.
 
 ## Optional: one-click launcher
 
-Open Notebook does not ship a launcher, but you can save the following as
-`start-open-notebook.bat` (anywhere you like) to start all four services with a
+Synq does not ship a launcher, but you can save the following as
+`start-synq.bat` (anywhere you like) to start all four services with a
 double-click. Adjust `ROOT` and `DATA_ROOT` to match your setup.
 
 ```batch
 @echo off
 REM --- adjust these two paths ---
-set ROOT=%USERPROFILE%\Projects\open-notebook
-set DATA_ROOT=%USERPROFILE%\Projects\open-notebook-data
+set ROOT=%USERPROFILE%\Projects\synq
+set DATA_ROOT=%USERPROFILE%\Projects\synq-data
 
 set DATA_FOLDER=%DATA_ROOT%
 set PYTHONPATH=%ROOT%
@@ -192,7 +192,7 @@ warning: Failed to parse environment file .env at position X
 **Solution:** Keep `DATA_FOLDER` **commented out** in `.env`. Set it via batch file:
 
 ```batch
-set DATA_FOLDER=C:\path\to\open-notebook-data
+set DATA_FOLDER=C:\path\to\synq-data
 ```
 
 ## Configuration Files
@@ -242,7 +242,7 @@ Once running, add models in Settings. Common model names:
 When a new version is released:
 
 ```batch
-cd open-notebook
+cd synq
 git pull
 uv sync
 cd frontend && npm install && cd ..
@@ -281,5 +281,5 @@ Found another Windows-specific issue? Please share your solution!
 
 ---
 
-*Tested on Windows 11 ARM64 with Open Notebook v1.6.0*
+*Tested on Windows 11 ARM64 with Synq v1.6.0*
 *Created: January 2026*

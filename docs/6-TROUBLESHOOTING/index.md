@@ -146,7 +146,7 @@ If you can't find the answer here:
 
 1. **Check the relevant guide** — Read completely, try all steps
 2. **Check the FAQ** — [Frequently Asked Questions](faq.md)
-3. **Search our Discord** — Others may have had same issue
+3. **Search our GitHub Discussions** — Others may have had same issue
 4. **Check logs** — Most issues show error messages in logs
 5. **Report on GitHub** — Include error message, steps to reproduce
 
@@ -159,7 +159,7 @@ Include:
 4. Your setup: Docker/local, provider, OS
 5. What you've already tried
 
-→ [Report on GitHub](https://github.com/lfnovo/open-notebook/issues)
+→ [Report on GitHub](https://github.com/Hqzdev/synq/issues)
 
 ---
 
@@ -236,5 +236,5 @@ SURREAL_COMMANDS_MAX_TASKS=2
 5. Search existing issues on GitHub
 
 **Then:**
-- **Discord**: https://discord.gg/37XJPXfz2w (fastest response)
-- **GitHub Issues**: https://github.com/lfnovo/open-notebook/issues
+- **GitHub Discussions**: https://github.com/Hqzdev/synq/discussions (fastest response)
+- **GitHub Issues**: https://github.com/Hqzdev/synq/issues

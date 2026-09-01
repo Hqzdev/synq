@@ -1,6 +1,6 @@
 # Content Processing Engines - Choosing How Content Is Extracted
 
-When you add a source, Open Notebook extracts its text before chunking, embedding, and indexing it. How that extraction happens depends on the **processing engine**. You usually don't need to touch this — the defaults handle most content — but knowing your options helps when a document extracts poorly or a URL comes back empty.
+When you add a source, Synq extracts its text before chunking, embedding, and indexing it. How that extraction happens depends on the **processing engine**. You usually don't need to touch this — the defaults handle most content — but knowing your options helps when a document extracts poorly or a URL comes back empty.
 
 Configure everything here in **Settings → Content Processing**.
 
@@ -43,7 +43,7 @@ Controls how uploaded files (PDF, Word, PowerPoint, EPUB, etc.) are turned into 
 
 ## URL Processing Engines
 
-Controls how web links are fetched and converted to text. Sites differ wildly — some are static HTML, others render everything with JavaScript, others sit behind anti-bot protection — so Open Notebook offers several engines with different capabilities.
+Controls how web links are fetched and converted to text. Sites differ wildly — some are static HTML, others render everything with JavaScript, others sit behind anti-bot protection — so Synq offers several engines with different capabilities.
 
 | Engine | What it does | Needs |
 |--------|--------------|-------|
@@ -55,7 +55,7 @@ Controls how web links are fetched and converted to text. Sites differ wildly �
 
 ### How the `auto` fallback chain works
 
-In `auto` mode, Open Notebook tries engines in order and stops at the first that returns usable content:
+In `auto` mode, Synq tries engines in order and stops at the first that returns usable content:
 
 ```
 Firecrawl  →  Jina  →  Crawl4AI  →  simple (bs4)
@@ -85,7 +85,7 @@ OCR reads text off images. It applies when the Docling engine handles:
 - **Scanned PDFs** — pages that are images of text rather than real text.
 - **Image sources** — PNG, JPEG, TIFF, BMP.
 
-OCR runs through the bundled Docling engine. If the capability check reports Docling unavailable, reinstall or update Open Notebook before processing scanned documents or images.
+OCR runs through the bundled Docling engine. If the capability check reports Docling unavailable, reinstall or update Synq before processing scanned documents or images.
 
 **Leave it on** if you work with scanned documents or images. **Turn it off** to speed up processing when all your documents are text-native — OCR adds overhead you don't need there.
 
@@ -107,7 +107,7 @@ Notes:
 - **The UI reflects reality.** Capability checks disable an engine if its runtime cannot be imported.
 - **Offline / air-gapped deployments:** only the optional local Crawl4AI startup install needs network access.
 
-Set the variables the same way as any other Open Notebook environment variable (see the [Environment Reference](../5-CONFIGURATION/environment-reference.md) and your `docker-compose.yml`).
+Set the variables the same way as any other Synq environment variable (see the [Environment Reference](../5-CONFIGURATION/environment-reference.md) and your `docker-compose.yml`).
 
 ---
 

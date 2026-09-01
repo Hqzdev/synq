@@ -1,8 +1,8 @@
 # oMLX Setup Guide
 
-[oMLX](https://omlx.ai/) is a macOS-native inference server for Apple Silicon. It runs [MLX](https://opensource.apple.com/projects/mlx/) models locally and exposes an **OpenAI-compatible API** at `/v1`, so Open Notebook can use it for language and embedding models without sending data to the cloud.
+[oMLX](https://omlx.ai/) is a macOS-native inference server for Apple Silicon. It runs [MLX](https://opensource.apple.com/projects/mlx/) models locally and exposes an **OpenAI-compatible API** at `/v1`, so Synq can use it for language and embedding models without sending data to the cloud.
 
-Open Notebook treats **oMLX** as a first-class provider in Settings → API Keys. Identity comes from Esperanto’s built-in `omlx` [OpenAI-compatible profile](https://github.com/lfnovo/esperanto/issues/228) (`AIFactory.create_language("omlx", ...)` / `create_embedding("omlx", ...)`). There is no remapping to the generic `openai-compatible` provider and no `OPENAI_COMPATIBLE_*` env mirroring.
+Synq treats **oMLX** as a first-class provider in Settings → API Keys. Identity comes from Esperanto’s built-in `omlx` [OpenAI-compatible profile](https://github.com/lfnovo/esperanto/issues/228) (`AIFactory.create_language("omlx", ...)` / `create_embedding("omlx", ...)`). There is no remapping to the generic `openai-compatible` provider and no `OPENAI_COMPATIBLE_*` env mirroring.
 
 ## Why Choose oMLX?
 
@@ -41,7 +41,7 @@ Admin UI (when using oMLX’s own default port): `http://localhost:8000/admin`
 
 ## Port Conflict with SurrealDB
 
-oMLX and SurrealDB both default to **port 8000**. Open Notebook’s database uses `8000`, so running oMLX on the default port will collide.
+oMLX and SurrealDB both default to **port 8000**. Synq’s database uses `8000`, so running oMLX on the default port will collide.
 
 **Recommended:** run oMLX on **11435** (same idea as Ollama’s 11434):
 
@@ -51,7 +51,7 @@ OMLX_PORT=11435 omlx serve
 
 Or set the port in oMLX’s admin settings / `~/.omlx/settings.json`.
 
-Then use this base URL in Open Notebook:
+Then use this base URL in Synq:
 
 ```text
 http://localhost:11435/v1
@@ -59,7 +59,7 @@ http://localhost:11435/v1
 
 > Always include the `/v1` suffix — oMLX’s OpenAI API lives under `/v1` (e.g. `GET /v1/models`).
 
-## Configure Open Notebook
+## Configure Synq
 
 1. Go to **Settings** → **API Keys**
 2. Click **Add Credential** → select **oMLX**
@@ -80,12 +80,12 @@ These match Esperanto’s profile env names (`OMLX_API_BASE`, `OMLX_API_KEY`).
 
 ## Network Notes (Docker)
 
-oMLX itself must run on the Mac host. If Open Notebook runs in Docker:
+oMLX itself must run on the Mac host. If Synq runs in Docker:
 
 | Setup | Base URL |
 |-------|----------|
 | Both on host | `http://localhost:11435/v1` |
-| Open Notebook in Docker, oMLX on host | `http://host.docker.internal:11435/v1` |
+| Synq in Docker, oMLX on host | `http://host.docker.internal:11435/v1` |
 
 Ensure oMLX listens on an interface Docker can reach.
 

@@ -35,8 +35,8 @@ services:
     restart: always
     pull_policy: always
 
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     ports:
       - "8502:8502"
       - "5055:5055"

@@ -10,7 +10,7 @@ The browser stored session bearer tokens in localStorage and restored them throu
 
 ## Decision
 
-Browser authentication uses a persistent HttpOnly, SameSite=Lax cookie whose lifetime matches the 30-day server session. Cookie-authenticated mutations require the Open Notebook web-client header. Bearer authentication remains available for non-browser API clients, and the frontend uses the same-origin Next.js API proxy unless an API URL is explicitly configured.
+Browser authentication uses a persistent HttpOnly, SameSite=Lax cookie whose lifetime matches the 30-day server session. Cookie-authenticated mutations require the Synq web-client header. Bearer authentication remains available for non-browser API clients, and the frontend uses the same-origin Next.js API proxy unless an API URL is explicitly configured.
 
 ## Alternatives considered
 

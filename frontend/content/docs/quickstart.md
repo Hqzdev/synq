@@ -16,7 +16,7 @@ Get SYNQ running with OpenAI's GPT models. Fast, powerful, and simple.
 
 ## Step 1: Create Configuration (1 min)
 
-Create a new folder `open-notebook` and add this file:
+Create a new folder `synq` and add this file:
 
 **docker-compose.yml**:
 ```yaml
@@ -31,8 +31,8 @@ services:
     volumes:
       - ./surreal_data:/mydata
 
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     ports:
       - "8502:8502"  # Web UI
@@ -60,7 +60,7 @@ services:
 
 ## Step 2: Start Services (1 min)
 
-Open terminal in your `open-notebook` folder:
+Open terminal in your `synq` folder:
 
 ```bash
 docker compose up -d

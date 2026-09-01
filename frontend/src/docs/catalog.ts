@@ -171,7 +171,7 @@ export class DocumentationRepository {
         if (slug) return `](/docs/${slug}${hash ? `#${hash}` : ''})`
       }
       const repositoryPath = target.replace(/^(\.\.\/)+/, '')
-      return `](https://github.com/lfnovo/open-notebook/blob/main/${repositoryPath}${hash ? `#${hash}` : ''})`
+      return `](https://github.com/Hqzdev/synq/blob/main/${repositoryPath}${hash ? `#${hash}` : ''})`
     })
   }
 }

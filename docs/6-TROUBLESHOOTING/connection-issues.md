@@ -267,13 +267,13 @@ ping -c 100 google.com | grep "packet loss"
 
 ## Different Machine / Remote Access
 
-**You want to access Open Notebook from another computer**
+**You want to access Synq from another computer**
 
 **Solution:**
 
 ### Step 1: Get Your Machine IP
 ```bash
-# On the server running Open Notebook:
+# On the server running Synq:
 ifconfig | grep "inet "
 # or
 hostname -I
@@ -444,4 +444,4 @@ Example: http://localhost:1234/v1
 - Check logs: `docker compose logs`
 - Try restart: `docker compose restart`
 - Check firewall: `sudo ufw status`
-- Ask for help on [Discord](https://discord.gg/37XJPXfz2w)
+- Ask for help on [GitHub Discussions](https://github.com/Hqzdev/synq/discussions)

@@ -140,8 +140,8 @@ Once you're up and running:
 
 ## Need Help?
 
-- **Discord**: [Join community](https://discord.gg/37XJPXfz2w)
-- **GitHub Issues**: [Report problems](https://github.com/lfnovo/open-notebook/issues)
+- **GitHub Discussions**: [Join community](https://github.com/Hqzdev/synq/discussions)
+- **GitHub Issues**: [Report problems](https://github.com/Hqzdev/synq/issues)
 - **Docs**: See [Full Documentation](../index.md)
 
 ---

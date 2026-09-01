@@ -31,7 +31,7 @@ export default function TechnicalDetailsPage() {
               description={t('simpleUi.admin.technicalDescription')}
             >
               <Button asChild variant="outline" className="gap-2">
-                <Link href="https://github.com/lfnovo/open-notebook/tree/main/docs" target="_blank" rel="noreferrer">
+                <Link href="https://github.com/Hqzdev/synq/tree/main/docs" target="_blank" rel="noreferrer">
                   {t('simpleUi.admin.documentation')}
                   <ExternalLink className="h-4 w-4" />
                 </Link>

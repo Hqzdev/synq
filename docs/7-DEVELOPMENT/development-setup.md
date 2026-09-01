@@ -1,6 +1,6 @@
 # Local Development Setup
 
-This guide walks you through setting up Open Notebook for local development. Follow these steps to get the full stack running on your machine.
+This guide walks you through setting up Synq for local development. Follow these steps to get the full stack running on your machine.
 
 ## Prerequisites
 
@@ -17,11 +17,11 @@ Before you start, ensure you have the following installed:
 
 ```bash
 # Clone the repository
-git clone https://github.com/lfnovo/open-notebook.git
-cd open-notebook
+git clone https://github.com/Hqzdev/synq.git
+cd synq
 
 # Add upstream remote for keeping your fork updated
-git remote add upstream https://github.com/lfnovo/open-notebook.git
+git remote add upstream https://github.com/Hqzdev/synq.git
 ```
 
 ## Step 2: Install Python Dependencies
@@ -464,13 +464,13 @@ After setup is complete:
 2. **Explore the Architecture** - Check the documentation
 3. **Find an Issue** - Look for "good first issue" on GitHub
 4. **Set Up Pre-commit** - Install git hooks for code quality
-5. **Join Discord** - https://discord.gg/37XJPXfz2w
+5. **Open GitHub Discussions** - https://github.com/Hqzdev/synq/discussions
 
 ## Getting Help
 
 If you get stuck:
 
-- **Discord**: [Join our server](https://discord.gg/37XJPXfz2w) for real-time help
+- **GitHub Discussions**: [Join our server](https://github.com/Hqzdev/synq/discussions) for real-time help
 - **GitHub Issues**: Check existing issues for similar problems
 - **GitHub Discussions**: Ask questions in discussions
 - **Documentation**: See [code-standards.md](code-standards.md) and [testing.md](testing.md)

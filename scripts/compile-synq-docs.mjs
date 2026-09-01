@@ -68,8 +68,8 @@ class MarkdownSource {
   normalize(source) {
     return source
       .replace(/^# .+\n+/, '')
-      .replace(/Open Notebook/g, 'SYNQ')
-      .replace(/OPEN NOTEBOOK/g, 'SYNQ')
+      .replace(/Synq/g, 'SYNQ')
+      .replace(/SYNQ/g, 'SYNQ')
       .replace(/^---\s*$/gm, '')
       .replace(/^\*\*Need help\?\*\*.+$/gm, '')
       .replace(/\x60{3}(?:(?!\x60{3})[\s\S])*?[┌└│├┬┴┐┘](?:(?!\x60{3})[\s\S])*?\x60{3}/g, '')

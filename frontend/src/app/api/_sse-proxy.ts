@@ -5,7 +5,7 @@ const INTERNAL_API_URL = process.env.INTERNAL_API_URL || 'http://localhost:5055'
 export async function sseProxy(req: NextRequest, upstreamPath: string) {
   const body = await req.text()
   const cookie = req.headers.get('cookie')
-  const webClient = req.headers.get('x-open-notebook-client')
+  const webClient = req.headers.get('x-synq-client')
 
   const upstream = await fetch(`${INTERNAL_API_URL}${upstreamPath}`, {
     method: 'POST',

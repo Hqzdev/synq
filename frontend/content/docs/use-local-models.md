@@ -100,8 +100,8 @@ On Linux, `host.docker.internal` doesn't resolve automatically like it does on m
 ```yaml
 # Add to your docker-compose.yml (requires surrealdb service, see installation guide)
 services:
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     # ... other settings ...
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -132,10 +132,10 @@ When both SYNQ and Ollama run in the same Docker Compose stack:
 
 ```yaml
 # Requires surrealdb service — see full base setup:
-# https://github.com/lfnovo/open-notebook/blob/main/docker-compose.yml
+# https://github.com/Hqzdev/synq/blob/main/docker-compose.yml
 services:
-  open-notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     ports:
       - "8502:8502"

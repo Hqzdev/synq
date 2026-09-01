@@ -242,9 +242,9 @@ The [Model Context Protocol](https://modelcontextprotocol.io) is an open standar
 ```json
    {
      "mcpServers": {
-       "open-notebook": {
+       "synq": {
          "command": "uvx",
-         "args": ["open-notebook-mcp"],
+         "args": ["synq-mcp"],
          "env": {
            "OPEN_NOTEBOOK_URL": "http://localhost:5055",
            "OPEN_NOTEBOOK_PASSWORD": "your_password_here"
@@ -259,9 +259,9 @@ The [Model Context Protocol](https://modelcontextprotocol.io) is an open standar
 ```json
    {
      "mcpServers": {
-       "open-notebook": {
+       "synq": {
          "command": "uvx",
-         "args": ["open-notebook-mcp"],
+         "args": ["synq-mcp"],
          "env": {
            "OPEN_NOTEBOOK_URL": "http://localhost:5055",
            "OPEN_NOTEBOOK_PASSWORD": "your_password_here"
@@ -280,9 +280,9 @@ Add to your VS Code settings or `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "open-notebook": {
+    "synq": {
       "command": "uvx",
-      "args": ["open-notebook-mcp"],
+      "args": ["synq-mcp"],
       "env": {
         "OPEN_NOTEBOOK_URL": "http://localhost:5055",
         "OPEN_NOTEBOOK_PASSWORD": "your_password_here"

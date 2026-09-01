@@ -2,7 +2,7 @@ Run the complete stack with Docker Compose and verify each required service.
 
 Multi-container setup with separate services. **Best for most users.**
 
-> **Alternative Registry:** All images are available on both Docker Hub (`lfnovo/open_notebook`) and GitHub Container Registry (`ghcr.io/lfnovo/open-notebook`). Use GHCR if Docker Hub is blocked or you prefer GitHub-native workflows.
+> **Alternative Registry:** All images are available on both Docker Hub (`hqzdev/synq`) and GitHub Container Registry (`ghcr.io/hqzdev/synq`). Use GHCR if Docker Hub is blocked or you prefer GitHub-native workflows.
 
 ## Prerequisites
 
@@ -14,12 +14,12 @@ Multi-container setup with separate services. **Best for most users.**
 
 **Option A: Download from repository**
 ```bash
-curl -o docker-compose.yml https://raw.githubusercontent.com/lfnovo/open-notebook/main/docker-compose.yml
+curl -o docker-compose.yml https://raw.githubusercontent.com/Hqzdev/synq/main/docker-compose.yml
 ```
 
 **Option B: Use the official file from the repo**
 
-The official `docker-compose.yml` is in the root of our repository: [View on GitHub](https://github.com/lfnovo/open-notebook/blob/main/docker-compose.yml)
+The official `docker-compose.yml` is in the root of our repository: [View on GitHub](https://github.com/Hqzdev/synq/blob/main/docker-compose.yml)
 
 Copy that file to your project folder.
 
@@ -34,13 +34,13 @@ services:
     # Credentials default to root:root for a zero-config local setup. Before
     # exposing this instance to a network, set SURREAL_USER / SURREAL_PASSWORD
     # in a .env file (see .env.example) — they are applied here and to the
-    # open_notebook service below, so the two always stay in sync.
+    # synq service below, so the two always stay in sync.
     # List (exec) form so each interpolated value stays a single argument —
     # a password containing spaces would otherwise be split into several.
     command: ["start", "--log", "info", "--user", "${SURREAL_USER:-root}", "--pass", "${SURREAL_PASSWORD:-root}", "rocksdb:/mydata/mydatabase.db"]
     user: root  # Required for bind mounts on Linux
     ports:
-      # Bound to localhost only: the open_notebook service reaches this over
+      # Bound to localhost only: the synq service reaches this over
       # the internal compose network regardless, so the host port is purely
       # for local debugging (e.g. Surrealist, `surreal sql`). Exposing this
       # on 0.0.0.0 would let anyone who can reach the host connect with the
@@ -53,8 +53,8 @@ services:
     restart: always
     pull_policy: always
 
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     ports:
       - "8502:8502"  # Web UI
       - "5055:5055"  # REST API
@@ -81,7 +81,7 @@ services:
 
 **Edit the file:**
 - Replace `change-me-to-a-secret-string` with your own secret (any string works, e.g., `my-super-secret-key-123`)
-- (Optional) To use database credentials other than the default `root:root`, create a `.env` file next to `docker-compose.yml` with `SURREAL_USER=...` and `SURREAL_PASSWORD=...` — both services pick them up automatically ([.env.example](https://github.com/lfnovo/open-notebook/blob/main/.env.example) shows the full format)
+- (Optional) To use database credentials other than the default `root:root`, create a `.env` file next to `docker-compose.yml` with `SURREAL_USER=...` and `SURREAL_PASSWORD=...` — both services pick them up automatically ([.env.example](https://github.com/Hqzdev/synq/blob/main/.env.example) shows the full format)
 
 ## Step 2: Start Services (2 min)
 
@@ -101,7 +101,7 @@ make start-all
 :::
 ::::
 
-Open terminal in the `open-notebook` folder:
+Open terminal in the `synq` folder:
 
 ```bash
 docker compose up -d
@@ -110,7 +110,7 @@ docker compose up -d
 Wait 15-20 seconds for all services to start:
 ```
  surrealdb running on :8000
- open_notebook running on :8502 (UI) and :5055 (API)
+ synq running on :8502 (UI) and :5055 (API)
 ```
 
 Check status:
@@ -169,7 +169,7 @@ Instead of manually editing, use our ready-made example:
 
 ```bash
 # Download the Ollama example
-curl -o docker-compose.yml https://raw.githubusercontent.com/lfnovo/open-notebook/main/examples/docker-compose-ollama.yml
+curl -o docker-compose.yml https://raw.githubusercontent.com/Hqzdev/synq/main/examples/docker-compose-ollama.yml
 
 # Or copy from repo
 cp examples/docker-compose-ollama.yml docker-compose.yml
@@ -195,7 +195,7 @@ volumes:
 Then restart and pull a model:
 ```bash
 docker compose restart
-docker exec open-notebook-local-ollama-1 ollama pull mistral
+docker exec synq-local-ollama-1 ollama pull mistral
 ```
 
 Configure Ollama in the Settings UI:

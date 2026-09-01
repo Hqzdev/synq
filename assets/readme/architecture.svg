@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-  <title id="title">Open Notebook system architecture</title>
+  <title id="title">Synq system architecture</title>
   <desc id="desc">The browser uses a Next.js frontend and FastAPI API. FastAPI coordinates SurrealDB, an asynchronous worker, and configurable cloud or local AI providers.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">

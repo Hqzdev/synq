@@ -54,7 +54,7 @@ export function ConnectionErrorOverlay({
             </CollapsibleTrigger>
             <CollapsibleContent className="pt-4">
               <div className="space-y-3 rounded-[8px] bg-muted p-4 text-sm">
-                <a href="https://github.com/lfnovo/open-notebook" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+                <a href="https://github.com/Hqzdev/synq" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
                   {t('connectionErrors.docLink')}
                   <ExternalLink className="h-4 w-4" />
                 </a>

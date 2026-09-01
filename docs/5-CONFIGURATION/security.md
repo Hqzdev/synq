@@ -1,12 +1,12 @@
 # Security Configuration
 
-Protect your Open Notebook deployment with password authentication and production hardening.
+Protect your Synq deployment with password authentication and production hardening.
 
 ---
 
 ## API Key Encryption
 
-Open Notebook encrypts API keys stored in the database using Fernet symmetric encryption (AES-128-CBC with HMAC-SHA256).
+Synq encrypts API keys stored in the database using Fernet symmetric encryption (AES-128-CBC with HMAC-SHA256).
 
 ### Configuration Methods
 
@@ -84,8 +84,8 @@ environment:
 ```yaml
 # Add to your docker-compose.yml (requires surrealdb service, see installation guide)
 services:
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     environment:
       - OPEN_NOTEBOOK_ENCRYPTION_KEY=your-secret-encryption-key
@@ -247,8 +247,8 @@ async function getNotebooks() {
 ```yaml
 # Add to your docker-compose.yml (requires surrealdb service, see installation guide)
 services:
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     ports:
       - "127.0.0.1:8502:8502"  # Bind to localhost only
@@ -316,7 +316,7 @@ CORS_ORIGINS=https://notebook.example.com,https://admin.example.com
 
 Google Login is disabled unless `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` is set. Configure a Google OAuth Web Client ID and add the exact public frontend URL to **Authorized JavaScript origins**. Local development uses `http://localhost:3000`; production should use the HTTPS origin without a path.
 
-Only the public Client ID belongs in Open Notebook. A Client Secret is not needed and must not be added to `.env`, Docker configuration, or the database. The API verifies the Google ID token audience, issuer, expiry, email verification, stable subject, and a short-lived nonce before creating the normal HttpOnly application session.
+Only the public Client ID belongs in Synq. A Client Secret is not needed and must not be added to `.env`, Docker configuration, or the database. The API verifies the Google ID token audience, issuer, expiry, email verification, stable subject, and a short-lived nonce before creating the normal HttpOnly application session.
 
 The Next.js login and registration routes emit `Cross-Origin-Opener-Policy: same-origin-allow-popups` and `Referrer-Policy: no-referrer-when-downgrade` for GIS popup compatibility. Preserve these headers in reverse proxies.
 
@@ -324,7 +324,7 @@ The Next.js login and registration routes emit `Cross-Origin-Opener-Policy: same
 
 ## Security Limitations
 
-Open Notebook's password protection provides **basic access control**, not enterprise-grade security:
+Synq's password protection provides **basic access control**, not enterprise-grade security:
 
 | Feature | Status |
 |---------|--------|
@@ -367,10 +367,10 @@ For deployments requiring advanced security:
 
 ```bash
 # Check env var is set
-docker exec open-notebook env | grep OPEN_NOTEBOOK_PASSWORD
+docker exec synq env | grep OPEN_NOTEBOOK_PASSWORD
 
 # Check logs
-docker logs open-notebook | grep -i auth
+docker logs synq | grep -i auth
 
 # Test API directly
 curl -H "Authorization: Bearer your_password" \

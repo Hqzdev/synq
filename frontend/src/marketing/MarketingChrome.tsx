@@ -127,11 +127,7 @@ export function MarketingHeader() {
 
 const socialLinks = [
   { label: 'GitHub', href: marketingLinks.github, asset: marketingAssets.github, width: 20, height: 20 },
-  { label: 'Mastodon', href: 'https://github.com/lfnovo/open-notebook/discussions', asset: marketingAssets.mastodon, width: 20, height: 21 },
-  { label: 'Twitter', href: 'https://github.com/lfnovo/open-notebook', asset: marketingAssets.twitter, width: 21, height: 18 },
-  { label: 'Slack', href: 'https://discord.gg/37XJPXfz2w', asset: marketingAssets.slack, width: 23, height: 23 },
-  { label: 'LinkedIn', href: marketingLinks.github, asset: marketingAssets.linkedin, width: 24, height: 24 },
-  { label: 'YouTube', href: marketingLinks.docs, asset: marketingAssets.youtube, width: 20, height: 14 },
+  { label: 'Discussions', href: 'https://github.com/Hqzdev/synq/discussions', asset: marketingAssets.github, width: 20, height: 20 },
 ] as const
 
 export function MarketingFooter() {

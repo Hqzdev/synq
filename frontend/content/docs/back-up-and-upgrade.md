@@ -45,20 +45,20 @@ BACKUP_DIR="/path/to/backups"
 DATE=$(date +%Y%m%d-%H%M%S)
 
 # Create backup
-tar -czf "$BACKUP_DIR/open-notebook-$DATE.tar.gz" \
+tar -czf "$BACKUP_DIR/synq-$DATE.tar.gz" \
   /path/to/notebook_data \
   /path/to/surreal_data
 
 # Keep only last 7 days
-find "$BACKUP_DIR" -name "open-notebook-*.tar.gz" -mtime +7 -delete
+find "$BACKUP_DIR" -name "synq-*.tar.gz" -mtime +7 -delete
 
-echo "Backup complete: open-notebook-$DATE.tar.gz"
+echo "Backup complete: synq-$DATE.tar.gz"
 ```
 
 Add to cron:
 ```bash
 # Daily backup at 2 AM
-0 2 * * * /path/to/backup.sh >> /var/log/open-notebook-backup.log 2>&1
+0 2 * * * /path/to/backup.sh >> /var/log/synq-backup.log 2>&1
 ```
 
 ### Restore
@@ -82,13 +82,13 @@ docker compose up -d
 ```bash
 # On source server
 docker compose down
-tar -czf open-notebook-migration.tar.gz notebook_data/ surreal_data/
+tar -czf synq-migration.tar.gz notebook_data/ surreal_data/
 
 # Transfer to new server
-scp open-notebook-migration.tar.gz user@newserver:/path/
+scp synq-migration.tar.gz user@newserver:/path/
 
 # On new server
-tar -xzf open-notebook-migration.tar.gz
+tar -xzf synq-migration.tar.gz
 docker compose up -d
 ```
 
@@ -145,7 +145,7 @@ Instead of manually editing, use our ready-made example:
 
 ```bash
 # Download the Ollama example
-curl -o docker-compose.yml https://raw.githubusercontent.com/lfnovo/open-notebook/main/examples/docker-compose-ollama.yml
+curl -o docker-compose.yml https://raw.githubusercontent.com/Hqzdev/synq/main/examples/docker-compose-ollama.yml
 
 # Or copy from repo
 cp examples/docker-compose-ollama.yml docker-compose.yml
@@ -171,7 +171,7 @@ volumes:
 Then restart and pull a model:
 ```bash
 docker compose restart
-docker exec open-notebook-local-ollama-1 ollama pull mistral
+docker exec synq-local-ollama-1 ollama pull mistral
 ```
 
 Configure Ollama in the Settings UI:

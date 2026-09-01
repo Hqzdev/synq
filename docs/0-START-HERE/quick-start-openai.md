@@ -1,6 +1,6 @@
 # Quick Start - OpenAI (5 minutes)
 
-Get Open Notebook running with OpenAI's GPT models. Fast, powerful, and simple.
+Get Synq running with OpenAI's GPT models. Fast, powerful, and simple.
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ Get Open Notebook running with OpenAI's GPT models. Fast, powerful, and simple.
 
 ## Step 1: Create Configuration (1 min)
 
-Create a new folder `open-notebook` and add this file:
+Create a new folder `synq` and add this file:
 
 **docker-compose.yml**:
 ```yaml
@@ -31,8 +31,8 @@ services:
     volumes:
       - ./surreal_data:/mydata
 
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     ports:
       - "8502:8502"  # Web UI
@@ -62,7 +62,7 @@ services:
 
 ## Step 2: Start Services (1 min)
 
-Open terminal in your `open-notebook` folder:
+Open terminal in your `synq` folder:
 
 ```bash
 docker compose up -d
@@ -72,14 +72,14 @@ Wait 15-20 seconds for services to start.
 
 ---
 
-## Step 3: Access Open Notebook (instant)
+## Step 3: Access Synq (instant)
 
 Open your browser:
 ```
 http://localhost:8502
 ```
 
-You should see the Open Notebook interface!
+You should see the Synq interface!
 
 ---
 
@@ -194,4 +194,4 @@ Check https://openai.com/pricing for current rates.
 
 ---
 
-**Need help?** Join our [Discord community](https://discord.gg/37XJPXfz2w)!
+**Need help?** Join our [GitHub Discussions](https://github.com/Hqzdev/synq/discussions)!

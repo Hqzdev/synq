@@ -1,5 +1,5 @@
 #!/bin/sh
-# Open Notebook container entrypoint.
+# Synq container entrypoint.
 #
 # Installs the opt-in local Crawl4AI extraction runtime when the
 # operator enables it via env vars, then hands off to CMD (supervisord).
@@ -93,5 +93,5 @@ if is_true "$OPEN_NOTEBOOK_ENABLE_CRAWL4AI"; then
     fi
 fi
 
-log "Starting Open Notebook."
+log "Starting Synq."
 exec "$@"

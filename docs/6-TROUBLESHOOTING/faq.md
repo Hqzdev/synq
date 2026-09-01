@@ -1,14 +1,14 @@
 # Frequently Asked Questions
 
-Common questions about Open Notebook usage, configuration, and best practices.
+Common questions about Synq usage, configuration, and best practices.
 
 ---
 
 ## General Usage
 
-### What is Open Notebook?
+### What is Synq?
 
-Open Notebook is an open-source, privacy-focused alternative to Google's Notebook LM. It allows you to:
+Synq is an open-source, privacy-focused alternative to Google's Notebook LM. It allows you to:
 - Create and manage research notebooks
 - Chat with your documents using AI
 - Generate podcasts from your content
@@ -22,7 +22,7 @@ Open Notebook is an open-source, privacy-focused alternative to Google's Noteboo
 **Customization**: Open source, so you can modify and extend functionality
 **Control**: You control your data, models, and processing
 
-### Can I use Open Notebook offline?
+### Can I use Synq offline?
 
 **Partially**: The application runs locally, but requires internet for:
 - AI model API calls (unless using local models like Ollama)
@@ -165,14 +165,14 @@ tar -xzf backup-20240101.tar.gz
 
 ## Technical Questions
 
-### Can I use Open Notebook programmatically?
+### Can I use Synq programmatically?
 
-**Yes**: Open Notebook provides a REST API:
+**Yes**: Synq provides a REST API:
 - Full API documentation at `http://localhost:5055/docs`
 - Support for all UI functionality
 - Authentication via password header
 
-### Can I run Open Notebook in production?
+### Can I run Synq in production?
 
 **Yes**: Designed for production use with:
 - Docker deployment
@@ -229,7 +229,7 @@ ESPERANTO_LLM_TIMEOUT=180  # 3 minutes for model inference
 
 1. Check the troubleshooting guides in this section
 2. Search existing GitHub issues
-3. Ask in [GitHub Discussions](https://github.com/lfnovo/open-notebook/discussions/categories/q-a) or the Discord community
+3. Ask in [GitHub Discussions](https://github.com/Hqzdev/synq/discussions/categories/q-a) or the GitHub Discussions
 4. If you found a reproducible bug, create a GitHub Issue with detailed information
 
 ### How do I report a bug?
@@ -241,11 +241,11 @@ Include:
 - System information
 - Configuration details (without API keys)
 
-Submit to: [GitHub Issues](https://github.com/lfnovo/open-notebook/issues)
+Submit to: [GitHub Issues](https://github.com/Hqzdev/synq/issues)
 
 ### Where can I get help?
 
-- **Discord**: https://discord.gg/37XJPXfz2w (fastest)
+- **GitHub Discussions**: https://github.com/Hqzdev/synq/discussions (fastest)
 - **GitHub Discussions**: Questions, ideas, and feature requests
 - **GitHub Issues**: Reproducible bug reports
 - **Documentation**: This docs site

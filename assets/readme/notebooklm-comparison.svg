@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
-  <title id="title">Open Notebook and NotebookLM optimize for different workflows</title>
-  <desc id="desc">Open Notebook emphasizes ownership, model choice, APIs, and custom workflows. NotebookLM emphasizes a managed Google experience, Drive integration, Gemini, and built-in Studio artifacts.</desc>
+  <title id="title">Synq and NotebookLM optimize for different workflows</title>
+  <desc id="desc">Synq emphasizes ownership, model choice, APIs, and custom workflows. NotebookLM emphasizes a managed Google experience, Drive integration, Gemini, and built-in Studio artifacts.</desc>
   <rect width="1200" height="520" rx="24" fill="#0c0c0f"/>
   <path d="M600 120V466" stroke="#34343c"/>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
     <text x="56" y="62" fill="#f7f7f8" font-size="40" font-weight="740">Two optimization targets</text>
     <text x="56" y="96" fill="#9d9da7" font-size="20">Both ground answers in sources. The difference is where control and convenience live.</text>
-    <text x="56" y="154" fill="#b9a0ff" font-size="26" font-weight="740">OPEN NOTEBOOK</text>
+    <text x="56" y="154" fill="#b9a0ff" font-size="26" font-weight="740">SYNQ</text>
     <text x="640" y="154" fill="#f7f7f8" font-size="26" font-weight="740">GOOGLE NOTEBOOKLM</text>
     <g>
       <rect x="56" y="184" width="488" height="62" rx="10" fill="#17131f" stroke="#8247ff"/>

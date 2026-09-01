@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Open Notebook is an actively developed project. Security fixes are applied to the
+Synq is an actively developed project. Security fixes are applied to the
 **latest released version** only; there are no long-term support branches.
 
 | Version | Supported          |
@@ -21,7 +21,7 @@ discussions, or pull requests.**
 Instead, report them privately through GitHub's built-in **private vulnerability
 reporting**:
 
-1. Go to the [Security tab](https://github.com/lfnovo/open-notebook/security) of
+1. Go to the [Security tab](https://github.com/Hqzdev/synq/security) of
    the repository.
 2. Click **"Report a vulnerability"**.
 3. Fill out the form with as much detail as you can.
@@ -34,7 +34,7 @@ When reporting, please include where relevant:
 - A description of the vulnerability and its impact.
 - Steps to reproduce (a proof of concept, affected endpoint/component, or sample
   configuration).
-- The Open Notebook version and how you are running it (Docker Compose,
+- The Synq version and how you are running it (Docker Compose,
   single-container, from source).
 - Any suggested remediation, if you have one.
 
@@ -49,7 +49,7 @@ When reporting, please include where relevant:
 
 ## Scope
 
-Open Notebook is **self-hosted**: you run the API, frontend, and SurrealDB
+Synq is **self-hosted**: you run the API, frontend, and SurrealDB
 yourself, and you control the AI provider credentials. Please keep in mind:
 
 - The built-in password middleware (`OPEN_NOTEBOOK_PASSWORD`) is a basic access
@@ -62,4 +62,4 @@ yourself, and you control the AI provider credentials. Please keep in mind:
   in the project — though we welcome reports where the defaults or docs actively
   steer users toward an insecure setup.
 
-Thank you for helping keep Open Notebook and its users safe.
+Thank you for helping keep Synq and its users safe.

@@ -1,12 +1,11 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Open Notebook connects private research sources to chat, search, notes, and podcasts through a configurable AI layer">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Synq connects private research sources to chat, search, notes, and podcasts through a configurable AI layer">
 </p>
 
 <p align="center">
-  <a href="https://github.com/lfnovo/open-notebook/stargazers"><img src="https://img.shields.io/github/stars/lfnovo/open-notebook?style=flat-square&color=8247ff" alt="GitHub stars"></a>
-  <a href="https://github.com/lfnovo/open-notebook/releases"><img src="https://img.shields.io/github/v/release/lfnovo/open-notebook?style=flat-square&color=8247ff" alt="Latest release"></a>
-  <a href="https://hub.docker.com/r/lfnovo/open_notebook"><img src="https://img.shields.io/docker/pulls/lfnovo/open_notebook?style=flat-square&color=8247ff" alt="Docker pulls"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/lfnovo/open-notebook?style=flat-square&color=8247ff" alt="MIT license"></a>
+  <a href="https://github.com/Hqzdev/synq/stargazers"><img src="https://img.shields.io/github/stars/Hqzdev/synq?style=flat-square&color=8247ff" alt="GitHub stars"></a>
+  <a href="https://github.com/Hqzdev/synq/releases"><img src="https://img.shields.io/github/v/release/Hqzdev/synq?style=flat-square&color=8247ff" alt="Latest release"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Hqzdev/synq?style=flat-square&color=8247ff" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -14,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.open-notebook.ai">Website</a>
+  <a href="https://github.com/Hqzdev/synq">Repository</a>
   ·
   <a href="./docs/0-START-HERE/index.md">Get started</a>
   ·
@@ -22,32 +21,19 @@
   ·
   <a href="./docs/1-INSTALLATION/index.md">Deployment</a>
   ·
-  <a href="https://discord.gg/37XJPXfz2w">Discord</a>
-</p>
-
-<p align="center">
-  <sub>
-    <a href="https://zdoc.app/de/lfnovo/open-notebook">Deutsch</a> ·
-    <a href="https://zdoc.app/es/lfnovo/open-notebook">Español</a> ·
-    <a href="https://zdoc.app/fr/lfnovo/open-notebook">Français</a> ·
-    <a href="https://zdoc.app/ja/lfnovo/open-notebook">日本語</a> ·
-    <a href="https://zdoc.app/ko/lfnovo/open-notebook">한국어</a> ·
-    <a href="https://zdoc.app/pt/lfnovo/open-notebook">Português</a> ·
-    <a href="https://zdoc.app/ru/lfnovo/open-notebook">Русский</a> ·
-    <a href="https://zdoc.app/zh/lfnovo/open-notebook">中文</a>
-  </sub>
+  <a href="https://github.com/Hqzdev/synq/discussions">GitHub Discussions</a>
 </p>
 
 ## The research stack you can own
 
-Open Notebook turns documents, websites, audio, video, and notes into a research workspace you control. It combines source-grounded chat, hybrid search, custom transformations, structured notes, and multi-speaker podcast generation behind a web interface and REST API.
+Synq turns documents, websites, audio, video, and notes into a research workspace you control. It combines source-grounded chat, hybrid search, custom transformations, structured notes, and multi-speaker podcast generation behind a web interface and REST API.
 
 The default architecture is provider-agnostic. You can use hosted models from OpenAI, Anthropic, Google, Mistral, and other providers, route through compatible endpoints, or keep inference local with Ollama or oMLX.
 
 A fully local setup is possible, but locality depends on the providers and content-processing services you configure. When you select a hosted provider, relevant content is sent to that provider under its terms.
 
 <p align="center">
-  <img src="./docs/assets/asset_list.png" width="100%" alt="Open Notebook interface showing notebooks and research materials">
+  <img src="./docs/assets/asset_list.png" width="100%" alt="Synq interface showing notebooks and research materials">
 </p>
 
 | Design goal | What it means in practice |
@@ -61,7 +47,7 @@ A fully local setup is possible, but locality depends on the providers and conte
 ## System architecture
 
 <p align="center">
-  <img src="./assets/readme/architecture.svg" width="100%" alt="Open Notebook architecture with Next.js, FastAPI, an asynchronous worker, SurrealDB, and configurable AI providers">
+  <img src="./assets/readme/architecture.svg" width="100%" alt="Synq architecture with Next.js, FastAPI, an asynchronous worker, SurrealDB, and configurable AI providers">
 </p>
 
 | Layer | Technology | Responsibility | Default port |
@@ -179,15 +165,15 @@ Each task type has its own default model assignment. A notebook can therefore us
 
 See [AI provider configuration](./docs/5-CONFIGURATION/ai-providers.md), [fully local setup](./docs/0-START-HERE/quick-start-local.md), and [oMLX on Apple Silicon](./docs/5-CONFIGURATION/omlx.md).
 
-## Open Notebook and Google NotebookLM
+## Synq and Google NotebookLM
 
-Open Notebook and NotebookLM solve the same core problem—working with information grounded in selected sources—but optimize for different operating models.
+Synq and NotebookLM solve the same core problem—working with information grounded in selected sources—but optimize for different operating models.
 
 <p align="center">
-  <img src="./assets/readme/notebooklm-comparison.svg" width="100%" alt="Open Notebook emphasizes ownership and extensibility while NotebookLM emphasizes a managed Google experience and built-in Studio artifacts">
+  <img src="./assets/readme/notebooklm-comparison.svg" width="100%" alt="Synq emphasizes ownership and extensibility while NotebookLM emphasizes a managed Google experience and built-in Studio artifacts">
 </p>
 
-| Dimension | Open Notebook | Google NotebookLM |
+| Dimension | Synq | Google NotebookLM |
 | --- | --- | --- |
 | Deployment | Self-hosted on local, server, or cloud infrastructure | Managed Google service |
 | Model layer | Configurable cloud providers, local models, and compatible endpoints | Gemini model family |
@@ -200,7 +186,7 @@ Open Notebook and NotebookLM solve the same core problem—working with informat
 | Google Drive | Import through supported source paths | Native Drive import and synchronization |
 | Fully local inference | Supported with Ollama, oMLX, and compatible local endpoints | Not available |
 
-This is a capability comparison, not a benchmark. NotebookLM currently has a broader set of ready-made Studio artifacts and tighter Google integration. Open Notebook is designed for operators who value deployment control, provider choice, local inference, APIs, and code-level customization.
+This is a capability comparison, not a benchmark. NotebookLM currently has a broader set of ready-made Studio artifacts and tighter Google integration. Synq is designed for operators who value deployment control, provider choice, local inference, APIs, and code-level customization.
 
 Comparison reviewed on 2026-08-31 using official Google documentation:
 
@@ -220,14 +206,14 @@ Comparison reviewed on 2026-08-31 using official Google documentation:
 ### Start with Docker Compose
 
 ```bash
-curl -O https://raw.githubusercontent.com/lfnovo/open-notebook/main/docker-compose.yml
+curl -O https://raw.githubusercontent.com/Hqzdev/synq/main/docker-compose.yml
 ```
 
 Before starting, replace `change-me-to-a-secret-string` in `docker-compose.yml` with a strong value. This key encrypts provider credentials at rest and must remain stable across restarts.
 
 ```bash
 docker compose up -d
-docker compose logs -f open_notebook
+docker compose logs -f synq
 ```
 
 Open:
@@ -300,23 +286,22 @@ For deeper implementation detail, read:
 
 ## Project direction
 
-Open Notebook is currently focused on making sources, chat, search, notes, podcasts, and provider portability work reliably across supported deployments. Future direction is tracked in [VISION.md](./VISION.md) and discussed through issues rather than promised as a fixed roadmap.
+Synq is currently focused on making sources, chat, search, notes, podcasts, and provider portability work reliably across supported deployments. Future direction is tracked in [VISION.md](./VISION.md) and discussed through issues rather than promised as a fixed roadmap.
 
-Current design horizons include multi-user foundations, a coordinated platform migration, richer generated artifacts, and agents using Open Notebook as research memory.
+Current design horizons include multi-user foundations, a coordinated platform migration, richer generated artifacts, and agents using Synq as research memory.
 
 ## Community and governance
 
 - [Contribution guide](./CONTRIBUTING.md)
 - [Code of Conduct](./CODE_OF_CONDUCT.md)
 - [Security policy](./SECURITY.md)
-- [GitHub Discussions](https://github.com/lfnovo/open-notebook/discussions)
-- [Issue tracker](https://github.com/lfnovo/open-notebook/issues)
-- [Discord community](https://discord.gg/37XJPXfz2w)
+- [GitHub Discussions](https://github.com/Hqzdev/synq/discussions)
+- [Issue tracker](https://github.com/Hqzdev/synq/issues)
 
 ## Project activity
 
-[![Open Notebook star history](https://api.star-history.com/svg?repos=lfnovo/open-notebook&type=date&legend=top-left)](https://www.star-history.com/#lfnovo/open-notebook&type=date&legend=top-left)
+[![Synq star history](https://api.star-history.com/svg?repos=Hqzdev/synq&type=date&legend=top-left)](https://www.star-history.com/#Hqzdev/synq&type=date&legend=top-left)
 
 ## License
 
-Open Notebook is available under the [MIT License](./LICENSE).
+Synq is available under the [MIT License](./LICENSE). Copyright notices from the original authors remain in the license and Git history.

@@ -66,7 +66,7 @@ export function SystemInfo() {
       {config?.hasUpdate ? (
         <div className="mt-4">
               <a
-                href="https://github.com/lfnovo/open-notebook"
+                href="https://github.com/Hqzdev/synq"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-primary hover:underline inline-flex items-center gap-1"

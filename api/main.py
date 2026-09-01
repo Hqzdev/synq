@@ -228,8 +228,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Open Notebook API",
-    description="API for Open Notebook - Research Assistant",
+    title="Synq API",
+    description="API for Synq - Research Assistant",
     lifespan=lifespan,
 )
 
@@ -443,7 +443,7 @@ app.include_router(materials.router, prefix="/api", tags=["materials"])
 
 @app.get("/")
 async def root():
-    return {"message": "Open Notebook API is running"}
+    return {"message": "Synq API is running"}
 
 
 @app.get("/health")

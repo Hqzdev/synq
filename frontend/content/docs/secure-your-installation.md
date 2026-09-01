@@ -76,8 +76,8 @@ environment:
 ```yaml
 # Add to your docker-compose.yml (requires surrealdb service, see installation guide)
 services:
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     environment:
       - OPEN_NOTEBOOK_ENCRYPTION_KEY=your-secret-encryption-key
@@ -135,8 +135,8 @@ Keep SurrealDB bound to localhost or an internal container network. Put the publ
 ```yaml
 # Add to your docker-compose.yml (requires surrealdb service, see installation guide)
 services:
-  open_notebook:
-    image: lfnovo/open_notebook:v1-latest
+  synq:
+    image: hqzdev/synq:v1-latest
     pull_policy: always
     ports:
       - "127.0.0.1:8502:8502"  # Bind to localhost only
@@ -228,10 +228,10 @@ SYNQ's password protection provides **basic access control**, not enterprise-gra
 
 ```bash
 # Check env var is set
-docker exec open-notebook env | grep OPEN_NOTEBOOK_PASSWORD
+docker exec synq env | grep OPEN_NOTEBOOK_PASSWORD
 
 # Check logs
-docker logs open-notebook | grep -i auth
+docker logs synq | grep -i auth
 
 # Test API directly
 curl -H "Authorization: Bearer your_password" \

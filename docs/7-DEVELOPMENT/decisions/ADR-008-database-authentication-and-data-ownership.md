@@ -6,7 +6,7 @@
 
 ## Context
 
-Open Notebook previously used one optional operator password and treated all stored content as belonging to one installation. A public registration experience requires persistent identities, revocable sessions, and an ownership boundary that applies equally to HTTP requests and asynchronous jobs. Existing self-hosted installations must retain their content during the transition.
+Synq previously used one optional operator password and treated all stored content as belonging to one installation. A public registration experience requires persistent identities, revocable sessions, and an ownership boundary that applies equally to HTTP requests and asynchronous jobs. Existing self-hosted installations must retain their content during the transition.
 
 ## Decision
 

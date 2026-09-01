@@ -1,6 +1,6 @@
 # Development
 
-Welcome to the Open Notebook development documentation! Whether you're contributing code, understanding our architecture, or maintaining the project, you'll find guidance here.
+Welcome to the Synq development documentation! Whether you're contributing code, understanding our architecture, or maintaining the project, you'll find guidance here.
 
 ## 🎯 Pick Your Path
 
@@ -101,7 +101,7 @@ See GitHub Issues labeled `good first issue` or `help wanted`.
 
 ## 💬 Getting Help
 
-- **Discord**: [Join our server](https://discord.gg/37XJPXfz2w) for real-time discussions
+- **GitHub Discussions**: [Join our server](https://github.com/Hqzdev/synq/discussions) for real-time discussions
 - **GitHub Discussions**: For questions, ideas, features, product direction, design, and architecture
 - **GitHub Issues**: For reproducible bugs and approved work items
 

@@ -1,6 +1,6 @@
 # AI Providers - Comparison & Selection Guide
 
-Open Notebook supports 17+ AI providers. This guide helps you **choose the right provider** for your needs.
+Synq supports 17+ AI providers. This guide helps you **choose the right provider** for your needs.
 
 > 💡 **Just want to set up a provider?** Skip to the [Configuration Guide](../5-CONFIGURATION/ai-providers.md) for detailed setup instructions.
 
@@ -247,7 +247,7 @@ Any use: Free (electricity only)
 2. **Follow the setup guide**: [AI Providers Configuration](../5-CONFIGURATION/ai-providers.md)
 3. **Add your credential** in Settings → API Keys
 4. **Test your connection** and discover models
-5. **Start using Open Notebook!**
+5. **Start using Synq!**
 
 ---
 
@@ -255,4 +255,4 @@ Any use: Free (electricity only)
 
 - **Setup issues?** See [AI Providers Configuration](../5-CONFIGURATION/ai-providers.md) for detailed troubleshooting per provider
 - **General problems?** Check [Troubleshooting Guide](../6-TROUBLESHOOTING/index.md)
-- **Questions?** Join [Discord community](https://discord.gg/37XJPXfz2w)
+- **Questions?** Join [GitHub Discussions](https://github.com/Hqzdev/synq/discussions)

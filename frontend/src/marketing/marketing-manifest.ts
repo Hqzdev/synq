@@ -37,7 +37,7 @@ export const marketingLinks = {
   signIn: '/login',
   getStarted: '/install',
   demo: '/how-it-works',
-  github: 'https://github.com/lfnovo/open-notebook',
+  github: 'https://github.com/Hqzdev/synq',
   docs: '/docs',
   chatgpt: 'https://chatgpt.com/?q=How%20can%20SYNQ%20help%20me%20research%20privately%20with%20my%20own%20sources%20and%20AI%20models%3F',
   claude: 'https://claude.ai/new?q=How%20can%20SYNQ%20help%20me%20research%20privately%20with%20my%20own%20sources%20and%20AI%20models%3F',
