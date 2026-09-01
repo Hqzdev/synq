@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Open Notebook</title>
+  <desc id="desc">A self-hosted research assistant connecting private sources to chat, search, notes, and podcasts through a configurable AI layer.</desc>
+  <defs>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8247ff"/>
+      <stop offset="1" stop-color="#f47bff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#8247ff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="400" rx="24" fill="#0c0c0f"/>
+  <path d="M0 320H1200" stroke="#24242a"/>
+  <path d="M720 0V400" stroke="#24242a"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+    <text x="64" y="62" fill="#b9a0ff" font-size="18" font-weight="650" letter-spacing="2">SELF-HOSTED RESEARCH SYSTEM</text>
+    <text x="64" y="137" fill="#f7f7f8" font-size="64" font-weight="760" letter-spacing="-3">Open Notebook</text>
+    <text x="64" y="188" fill="#c9c9cf" font-size="24">Own your research data. Choose your models.</text>
+    <text x="64" y="222" fill="#c9c9cf" font-size="24">Build workflows around evidence, not vendor lock-in.</text>
+    <rect x="64" y="264" width="140" height="38" rx="8" fill="#18181d" stroke="#34343c"/>
+    <rect x="216" y="264" width="162" height="38" rx="8" fill="#18181d" stroke="#34343c"/>
+    <rect x="390" y="264" width="142" height="38" rx="8" fill="#18181d" stroke="#34343c"/>
+    <text x="87" y="289" fill="#f7f7f8" font-size="18" font-weight="600">SELF-HOSTED</text>
+    <text x="239" y="289" fill="#f7f7f8" font-size="18" font-weight="600">22 AI ENDPOINTS</text>
+    <text x="414" y="289" fill="#f7f7f8" font-size="18" font-weight="600">REST API</text>
+    <text x="64" y="360" fill="#7f7f89" font-size="16" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">NEXT.JS  ·  FASTAPI  ·  SURREALDB  ·  LANGGRAPH</text>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+    <text x="766" y="48" fill="#7f7f89" font-size="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">RESEARCH SIGNAL PATH</text>
+    <g fill="#18181d" stroke="#34343c">
+      <rect x="766" y="82" width="118" height="44" rx="8"/>
+      <rect x="766" y="138" width="118" height="44" rx="8"/>
+      <rect x="766" y="194" width="118" height="44" rx="8"/>
+      <rect x="766" y="250" width="118" height="44" rx="8"/>
+    </g>
+    <g fill="#f7f7f8" font-size="18" font-weight="600">
+      <text x="802" y="110">PDF</text>
+      <text x="800" y="166">WEB</text>
+      <text x="793" y="222">AUDIO</text>
+      <text x="792" y="278">VIDEO</text>
+    </g>
+    <path d="M884 104C920 104 918 188 950 188" fill="none" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M884 160H950" fill="none" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M884 216H950" fill="none" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M884 272C920 272 918 216 950 216" fill="none" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="958" y="128" width="178" height="120" rx="14" fill="#17131f" stroke="url(#signal)" stroke-width="2"/>
+    <circle cx="997" cy="168" r="8" fill="#8247ff"/>
+    <circle cx="1045" cy="188" r="8" fill="#f47bff"/>
+    <circle cx="1092" cy="161" r="8" fill="#8247ff"/>
+    <path d="M997 168L1045 188L1092 161" fill="none" stroke="#b99aff" stroke-width="2"/>
+    <text x="984" y="222" fill="#f7f7f8" font-size="19" font-weight="700">RESEARCH MEMORY</text>
+    <path d="M1047 248V284" fill="none" stroke="#f47bff" stroke-width="3"/>
+    <path d="M936 284H1156" fill="none" stroke="#f47bff" stroke-width="3"/>
+    <g fill="#f7f7f8" font-size="17" font-weight="650" text-anchor="middle">
+      <text x="948" y="320">CHAT</text>
+      <text x="1014" y="320">SEARCH</text>
+      <text x="1085" y="320">NOTES</text>
+      <text x="1160" y="320">AUDIO</text>
+    </g>
+    <g fill="#f47bff">
+      <circle cx="948" cy="284" r="5"/>
+      <circle cx="1014" cy="284" r="5"/>
+      <circle cx="1085" cy="284" r="5"/>
+      <circle cx="1156" cy="284" r="5"/>
+    </g>
+  </g>
+</svg>

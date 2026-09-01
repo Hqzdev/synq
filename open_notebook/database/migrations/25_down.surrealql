@@ -1,0 +1,3 @@
+REMOVE TABLE auth_identity;
+UPDATE auth_user SET password_hash = 'federated-account-disabled' WHERE password_hash = NONE;
+DEFINE FIELD OVERWRITE password_hash ON TABLE auth_user TYPE string;

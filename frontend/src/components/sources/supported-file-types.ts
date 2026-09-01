@@ -1,0 +1,1 @@
+export const SUPPORTED_UPLOAD_FILE_TYPES = ".pdf,.doc,.docx,.pptx,.ppt,.xlsx,.xls,.txt,.md,.epub,.mp4,.avi,.mov,.wmv,.mp3,.wav,.m4a,.aac,image/jpeg,.jpg,.jpeg,.jpe,.png,.tiff,.tif,.bmp,.zip,.tar,.gz,.html"

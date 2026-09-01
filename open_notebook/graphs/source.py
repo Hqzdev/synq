@@ -1,0 +1,218 @@
+from __future__ import annotations
+
+import operator
+import os
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
+
+from langchain_core.runnables import RunnableConfig
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send
+from loguru import logger
+from typing_extensions import Annotated, TypedDict
+
+from open_notebook.domain.ai import SourceSegment
+from open_notebook.domain.notebook import Asset, Source
+from open_notebook.domain.transformation import Transformation
+from open_notebook.graphs.transformation import graph as transform_graph
+from open_notebook.services.content_core_config import ContentCoreConfigFactory
+from open_notebook.services.source_segments import SourceSegmentBuilder
+
+if TYPE_CHECKING:
+    from content_core.common import ExtractionOutput
+
+
+class SourceState(TypedDict):
+    # Input describing what to extract: url / file_path / content / delete_source.
+    content_state: Dict[str, Any]
+    # Result of content-core extraction (does NOT echo url/file_path back).
+    extraction: ExtractionOutput
+    apply_transformations: List[Transformation]
+    source_id: str
+    notebook_ids: List[str]
+    source: Source
+    transformation: Annotated[list, operator.add]
+    embed: bool
+
+
+class TransformationState(TypedDict):
+    source: Source
+    transformation: Transformation
+
+
+async def content_process(state: SourceState) -> dict:
+    from content_core import extract_content
+
+    content_state: Dict[str, Any] = state["content_state"]
+
+    config = await ContentCoreConfigFactory().build()
+
+    # Log the effective extraction engines so operators can confirm which engine
+    # actually ran (content-core logs its own dispatch only at DEBUG). Absent
+    # overrides fall back to content-core's "auto".
+    if content_state.get("url"):
+        target = "url"
+    elif content_state.get("file_path"):
+        target = "document"
+    else:
+        target = "content"
+    logger.info(
+        f"Extracting {target} via content-core "
+        f"(url_engine={config.url_engine}, "
+        f"document_engine={config.document_engine}, "
+        f"docling_ocr={config.docling_ocr}, "
+        f"docling_formulas={config.docling_formulas}, "
+        f"docling_vision={config.docling_vision})"
+    )
+
+    processed = await extract_content(
+        url=content_state.get("url"),
+        file_path=content_state.get("file_path"),
+        content=content_state.get("content"),
+        config=config,
+    )
+
+    # content-core signals a soft extraction failure (e.g. an unreachable or
+    # invalid URL, via the bs4 fallback) by returning title="Error" and content
+    # prefixed with "Failed to extract content:" instead of raising. Detect that
+    # sentinel and raise so the job is marked failed and the source becomes
+    # retryable, rather than being saved as a "completed" source whose body is
+    # the error string.
+    if processed.title == "Error" and (processed.content or "").startswith(
+        "Failed to extract content:"
+    ):
+        raise ValueError(
+            "Could not extract content from this source. "
+            "The URL or file may be unreachable, invalid, or in an unsupported format."
+        )
+
+    if not processed.content or not processed.content.strip():
+        url = content_state.get("url") or ""
+        if url and ("youtube.com" in url or "youtu.be" in url):
+            raise ValueError(
+                "Could not extract content from this YouTube video. "
+                "No transcript or subtitles are available. "
+                "Try configuring a Speech-to-Text model in Settings "
+                "to transcribe the audio instead."
+            )
+        raise ValueError(
+            "Could not extract any text content from this source. "
+            "The content may be empty, inaccessible, or in an unsupported format."
+        )
+
+    # content-core 2.x no longer deletes the uploaded source file after
+    # extraction (the delete_source flag it used to honor is gone). Preserve the
+    # previous auto-delete behavior on our side.
+    if content_state.get("delete_source") and content_state.get("file_path"):
+        file_path = content_state["file_path"]
+        try:
+            os.unlink(file_path)
+        except FileNotFoundError:
+            logger.warning(f"File not found while trying to delete: {file_path}")
+        except Exception as e:
+            logger.warning(f"Failed to delete source file {file_path}: {e}")
+
+    return {"extraction": processed}
+
+
+async def save_source(state: SourceState) -> dict:
+    content_state = state["content_state"]
+    extraction = state["extraction"]
+
+    # Get existing source using the provided source_id
+    source = await Source.get(state["source_id"])
+    if not source:
+        raise ValueError(f"Source with ID {state['source_id']} not found")
+
+    # Update the source with processed content. content-core's ExtractionOutput
+    # does not echo url/file_path back, so carry them from the input state.
+    source.asset = Asset(
+        url=content_state.get("url"), file_path=content_state.get("file_path")
+    )
+    source.full_text = extraction.content
+
+    # Preserve user-set title; only overwrite placeholder or empty titles
+    if extraction.title and (not source.title or source.title == "Processing..."):
+        source.title = extraction.title
+
+    await source.save()
+    await SourceSegment.replace(
+        state["source_id"],
+        SourceSegmentBuilder().build(extraction, content_state),
+    )
+
+    # NOTE: Notebook associations are created by the API immediately for UI responsiveness
+    # No need to create them here to avoid duplicate edges
+
+    if state["embed"]:
+        if source.full_text and source.full_text.strip():
+            logger.debug("Embedding content for vector search")
+            await source.vectorize()
+        else:
+            logger.warning(
+                f"Source {source.id} has no text content to embed, skipping vectorization"
+            )
+
+    return {"source": source}
+
+
+def trigger_transformations(state: SourceState, config: RunnableConfig) -> List[Send]:
+    if len(state["apply_transformations"]) == 0:
+        return []
+
+    to_apply = state["apply_transformations"]
+    logger.debug(f"Applying transformations {to_apply}")
+
+    return [
+        Send(
+            "transform_content",
+            {
+                "source": state["source"],
+                "transformation": t,
+            },
+        )
+        for t in to_apply
+    ]
+
+
+async def transform_content(state: TransformationState) -> Optional[dict]:
+    source = state["source"]
+    content = source.full_text
+    if not content:
+        return None
+    transformation: Transformation = state["transformation"]
+
+    logger.debug(f"Applying transformation {transformation.name}")
+    # LangGraph accepts a partial state dict at runtime, but its typed
+    # overloads require the full state type (langgraph typing limitation).
+    result = await transform_graph.ainvoke(  # type: ignore[call-overload]
+        dict(input_text=content, transformation=transformation),
+        config=RunnableConfig(configurable={"model_id": transformation.model_id}),
+    )
+    await source.add_insight(transformation.title, result["output"])
+    return {
+        "transformation": [
+            {
+                "output": result["output"],
+                "transformation_name": transformation.name,
+            }
+        ]
+    }
+
+
+# Create and compile the workflow
+workflow = StateGraph(SourceState)
+
+# Add nodes
+workflow.add_node("content_process", content_process)
+workflow.add_node("save_source", save_source)
+workflow.add_node("transform_content", transform_content)
+# Define the graph edges
+workflow.add_edge(START, "content_process")
+workflow.add_edge("content_process", "save_source")
+workflow.add_conditional_edges(
+    "save_source", trigger_transformations, ["transform_content"]
+)
+workflow.add_edge("transform_content", END)
+
+# Compile the graph
+source_graph = workflow.compile()

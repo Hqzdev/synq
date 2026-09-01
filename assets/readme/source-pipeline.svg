@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Source processing pipeline</title>
+  <desc id="desc">Files, URLs, audio, and video move through extraction, normalization, indexing, persistence, and research workflows.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#8247ff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="440" rx="24" fill="#0c0c0f"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+    <text x="56" y="62" fill="#f7f7f8" font-size="40" font-weight="740">From source to grounded answer</text>
+    <text x="56" y="96" fill="#9d9da7" font-size="20">A single async pipeline prepares content for full-text search, vector retrieval, notes, chat, and audio.</text>
+    <path d="M195 236H232" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M383 236H420" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M571 236H608" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M759 236H796" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M947 236H984" stroke="#8247ff" stroke-width="3" marker-end="url(#arrow)"/>
+    <g>
+      <rect x="44" y="160" width="152" height="152" rx="12" fill="#17171c" stroke="#34343c"/>
+      <text x="64" y="192" fill="#b9a0ff" font-size="17" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">01 INPUT</text>
+      <text x="64" y="232" fill="#f7f7f8" font-size="23" font-weight="700">Sources</text>
+      <text x="64" y="265" fill="#9d9da7" font-size="18">Files · URLs</text>
+      <text x="64" y="290" fill="#9d9da7" font-size="18">Audio · Video</text>
+    </g>
+    <g>
+      <rect x="232" y="160" width="152" height="152" rx="12" fill="#17171c" stroke="#34343c"/>
+      <text x="252" y="192" fill="#b9a0ff" font-size="17" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">02 EXTRACT</text>
+      <text x="252" y="232" fill="#f7f7f8" font-size="23" font-weight="700">Content</text>
+      <text x="252" y="265" fill="#9d9da7" font-size="18">content-core</text>
+      <text x="252" y="290" fill="#9d9da7" font-size="18">transcription</text>
+    </g>
+    <g>
+      <rect x="420" y="160" width="152" height="152" rx="12" fill="#17171c" stroke="#34343c"/>
+      <text x="440" y="192" fill="#b9a0ff" font-size="17" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">03 ENRICH</text>
+      <text x="440" y="232" fill="#f7f7f8" font-size="23" font-weight="700">Transform</text>
+      <text x="440" y="265" fill="#9d9da7" font-size="18">clean · topics</text>
+      <text x="440" y="290" fill="#9d9da7" font-size="18">custom prompts</text>
+    </g>
+    <g>
+      <rect x="608" y="160" width="152" height="152" rx="12" fill="#17171c" stroke="#8247ff"/>
+      <text x="628" y="192" fill="#b9a0ff" font-size="17" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">04 INDEX</text>
+      <text x="628" y="232" fill="#f7f7f8" font-size="23" font-weight="700">Represent</text>
+      <text x="628" y="265" fill="#9d9da7" font-size="18">chunks · vectors</text>
+      <text x="628" y="290" fill="#9d9da7" font-size="18">full text</text>
+    </g>
+    <g>
+      <rect x="796" y="160" width="152" height="152" rx="12" fill="#17171c" stroke="#8247ff"/>
+      <text x="816" y="192" fill="#b9a0ff" font-size="17" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">05 STORE</text>
+      <text x="816" y="232" fill="#f7f7f8" font-size="23" font-weight="700">SurrealDB</text>
+      <text x="816" y="265" fill="#9d9da7" font-size="18">graph records</text>
+      <text x="816" y="290" fill="#9d9da7" font-size="18">relationships</text>
+    </g>
+    <g>
+      <rect x="984" y="160" width="172" height="152" rx="12" fill="#17131f" stroke="#f47bff"/>
+      <text x="1004" y="192" fill="#ef9af8" font-size="17" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">06 USE</text>
+      <text x="1004" y="232" fill="#f7f7f8" font-size="23" font-weight="700">Research</text>
+      <text x="1004" y="265" fill="#9d9da7" font-size="18">chat · search</text>
+      <text x="1004" y="290" fill="#9d9da7" font-size="18">notes · podcasts</text>
+    </g>
+    <rect x="44" y="350" width="1112" height="42" rx="8" fill="#15151a" stroke="#2b2b32"/>
+    <text x="68" y="377" fill="#9d9da7" font-size="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ASYNC BOUNDARY: SOURCE PROCESSING AND GENERATION RUN WITHOUT BLOCKING THE UI</text>
+  </g>
+</svg>

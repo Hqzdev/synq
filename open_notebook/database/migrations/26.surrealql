@@ -1,0 +1,1 @@
+DEFINE FIELD workspace_layout ON notebook FLEXIBLE TYPE option<object>;

@@ -1,0 +1,58 @@
+[data-workspace-root] .workspace-content {
+  width: 100%;
+  max-width: none;
+  padding: 40px clamp(24px, 4vw, 56px) 56px;
+}
+
+[data-workspace-root] [data-slot="card"] {
+  border-color: var(--workspace-line);
+  border-radius: 12px;
+  background: var(--workspace-panel);
+  box-shadow: none;
+}
+
+[data-workspace-root] [data-slot="card-header"] {
+  border-bottom-color: var(--workspace-line);
+}
+
+[data-workspace-root] input,
+[data-workspace-root] textarea,
+[data-workspace-root] select,
+[data-workspace-root] button {
+  border-radius: 8px;
+}
+
+[data-workspace-root] [role="dialog"] {
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(2, 8, 23, 0.16);
+}
+
+[data-workspace-root] table {
+  border-color: var(--workspace-line);
+  background: var(--workspace-panel);
+}
+
+[data-workspace-root] tbody tr {
+  border-color: var(--workspace-line);
+}
+
+[data-workspace-root] .page-header h1,
+[data-workspace-root] h1.text-3xl,
+[data-workspace-root] h1.text-2xl {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+[data-workspace-root] .settings-section,
+[data-workspace-root] .admin-section {
+  border-color: var(--workspace-line);
+  border-radius: 12px;
+  background: var(--workspace-panel);
+}
+
+@media (max-width: 767px) {
+  [data-workspace-root] .workspace-content {
+    padding: 28px 16px 40px;
+  }
+}

@@ -1,0 +1,115 @@
+.notebook-sources-panel {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.notebook-panel-header > div button {
+  width: 32px;
+  height: 32px;
+  color: var(--workspace-muted);
+}
+
+.notebook-sources-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.notebook-source-list {
+  display: block;
+}
+
+.notebook-source-row {
+  display: grid;
+  min-height: 118px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--workspace-line);
+  background: var(--workspace-panel);
+}
+
+.notebook-source-row:hover {
+  background: color-mix(in srgb, var(--workspace-violet) 4%, var(--workspace-panel));
+}
+
+.notebook-source-index {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  margin-top: 1px;
+  border: 1px solid color-mix(in srgb, var(--workspace-violet) 42%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--workspace-violet) 5%, transparent);
+  color: var(--workspace-violet);
+  font-family: var(--font-geist-mono);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.notebook-source-card {
+  min-width: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+.notebook-source-card:hover {
+  background: transparent !important;
+}
+
+.notebook-source-card [data-slot="card-content"] {
+  padding: 0 !important;
+}
+
+.notebook-source-card h4 {
+  padding-right: 24px;
+  color: var(--workspace-ink);
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.45;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.notebook-source-card h4 + div,
+.notebook-source-card .text-muted-foreground {
+  color: var(--workspace-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.notebook-source-card .absolute {
+  top: -4px;
+  right: -4px;
+}
+
+.notebook-source-card [class*="rounded-md"][class*="px-2"] {
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.notebook-add-source-link {
+  min-height: 50px;
+  flex: 0 0 50px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 18px;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+  color: var(--workspace-violet);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notebook-add-source-link:hover {
+  background: color-mix(in srgb, var(--workspace-violet) 7%, transparent);
+  color: var(--workspace-violet);
+}

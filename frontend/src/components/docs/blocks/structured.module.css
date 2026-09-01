@@ -1,0 +1,180 @@
+.blockTitle {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--docs-text);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.progressBlock,
+.dataTableBlock {
+  margin: 26px 0;
+  overflow: hidden;
+  border: 1px solid var(--docs-border);
+  border-radius: 8px;
+  background: var(--docs-surface);
+}
+
+.progressBlock {
+  padding: 18px;
+}
+
+.progressBlock > div {
+  display: grid;
+  gap: 17px;
+}
+
+.progressItem > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.progressItem strong {
+  color: var(--docs-text);
+  font-size: 13px;
+}
+
+.progressItem small,
+.progressItem p {
+  color: var(--docs-text-tertiary);
+  font-size: 12px;
+}
+
+.progressItem progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--docs-border);
+  appearance: none;
+}
+
+.progressItem progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--docs-border);
+}
+
+.progressItem progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--docs-text);
+}
+
+.progressItem progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--docs-text);
+}
+
+.progressItem p {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+.dataTableBlock > header {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.dataTableBlock > header > strong {
+  color: var(--docs-text);
+  font-size: 14px;
+}
+
+.dataTableBlock > header label {
+  display: flex;
+  width: min(240px, 100%);
+  height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--docs-border);
+  border-radius: 7px;
+  background: var(--docs-canvas);
+  color: var(--docs-text-tertiary);
+}
+
+.dataTableBlock > header input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--docs-text);
+  font-size: 12px;
+}
+
+.dataTableBlock > div {
+  overflow-x: auto;
+}
+
+.dataTableBlock table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--docs-canvas);
+  font-size: 13px;
+}
+
+.dataTableBlock th,
+.dataTableBlock td {
+  padding: 11px 13px;
+  border-right: 1px solid var(--docs-border);
+  border-bottom: 1px solid var(--docs-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.dataTableBlock th:last-child,
+.dataTableBlock td:last-child {
+  border-right: 0;
+}
+
+.dataTableBlock tr:last-child td {
+  border-bottom: 0;
+}
+
+.dataTableBlock th {
+  background: var(--docs-surface);
+}
+
+.dataTableBlock th button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--docs-text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.dataTableBlock > div > p {
+  margin: 0;
+  padding: 22px;
+  color: var(--docs-text-tertiary);
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .dataTableBlock > header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dataTableBlock > header label {
+    width: 100%;
+  }
+}

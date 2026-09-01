@@ -1,0 +1,43 @@
+REMOVE INDEX IF EXISTS idx_refers_to_owner ON TABLE refers_to;
+REMOVE INDEX IF EXISTS idx_artifact_owner ON TABLE artifact;
+REMOVE INDEX IF EXISTS idx_reference_owner ON TABLE reference;
+REMOVE INDEX IF EXISTS idx_episode_owner ON TABLE episode;
+REMOVE INDEX IF EXISTS idx_speaker_profile_owner ON TABLE speaker_profile;
+REMOVE INDEX IF EXISTS idx_episode_profile_owner ON TABLE episode_profile;
+REMOVE INDEX IF EXISTS idx_model_owner ON TABLE model;
+REMOVE INDEX IF EXISTS idx_credential_owner ON TABLE credential;
+REMOVE INDEX IF EXISTS idx_transformation_owner ON TABLE transformation;
+REMOVE INDEX IF EXISTS idx_chat_session_owner ON TABLE chat_session;
+REMOVE INDEX IF EXISTS idx_note_owner ON TABLE note;
+REMOVE INDEX IF EXISTS idx_source_insight_owner ON TABLE source_insight;
+REMOVE INDEX IF EXISTS idx_source_embedding_owner ON TABLE source_embedding;
+REMOVE INDEX IF EXISTS idx_source_owner ON TABLE source;
+REMOVE INDEX IF EXISTS idx_notebook_owner ON TABLE notebook;
+
+REMOVE INDEX IF EXISTS idx_episode_profile_name ON TABLE episode_profile;
+REMOVE INDEX IF EXISTS idx_speaker_profile_name ON TABLE speaker_profile;
+DEFINE INDEX IF NOT EXISTS idx_episode_profile_name ON TABLE episode_profile FIELDS name UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_speaker_profile_name ON TABLE speaker_profile FIELDS name UNIQUE;
+
+REMOVE FIELD IF EXISTS owner_id ON TABLE refers_to;
+REMOVE FIELD IF EXISTS owner_id ON TABLE artifact;
+REMOVE FIELD IF EXISTS owner_id ON TABLE reference;
+REMOVE FIELD IF EXISTS owner_id ON TABLE episode;
+REMOVE FIELD IF EXISTS owner_id ON TABLE speaker_profile;
+REMOVE FIELD IF EXISTS owner_id ON TABLE episode_profile;
+REMOVE FIELD IF EXISTS owner_id ON TABLE model;
+REMOVE FIELD IF EXISTS owner_id ON TABLE credential;
+REMOVE FIELD IF EXISTS owner_id ON TABLE transformation;
+REMOVE FIELD IF EXISTS owner_id ON TABLE chat_session;
+REMOVE FIELD IF EXISTS owner_id ON TABLE note;
+REMOVE FIELD IF EXISTS owner_id ON TABLE source_insight;
+REMOVE FIELD IF EXISTS owner_id ON TABLE source_embedding;
+REMOVE FIELD IF EXISTS owner_id ON TABLE source;
+REMOVE FIELD IF EXISTS owner_id ON TABLE notebook;
+
+REMOVE TABLE IF EXISTS default_prompts;
+REMOVE TABLE IF EXISTS content_settings;
+REMOVE TABLE IF EXISTS model_defaults;
+REMOVE TABLE IF EXISTS auth_command;
+REMOVE TABLE IF EXISTS auth_session;
+REMOVE TABLE IF EXISTS auth_user;

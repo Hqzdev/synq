@@ -1,0 +1,12 @@
+DEFINE FIELD OVERWRITE password_hash ON TABLE auth_user TYPE option<string>;
+
+DEFINE TABLE IF NOT EXISTS auth_identity SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS user ON TABLE auth_identity TYPE record<auth_user>;
+DEFINE FIELD IF NOT EXISTS provider ON TABLE auth_identity TYPE string ASSERT $value INSIDE ['google'];
+DEFINE FIELD IF NOT EXISTS subject ON TABLE auth_identity TYPE string;
+DEFINE FIELD IF NOT EXISTS email ON TABLE auth_identity TYPE string;
+DEFINE FIELD IF NOT EXISTS created ON TABLE auth_identity TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE auth_identity TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS last_login_at ON TABLE auth_identity TYPE datetime DEFAULT time::now();
+DEFINE INDEX IF NOT EXISTS idx_auth_identity_provider_subject ON TABLE auth_identity FIELDS provider, subject UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_auth_identity_user_provider ON TABLE auth_identity FIELDS user, provider UNIQUE;

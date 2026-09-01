@@ -1,0 +1,98 @@
+DEFINE TABLE IF NOT EXISTS auth_user SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS name ON TABLE auth_user TYPE string;
+DEFINE FIELD IF NOT EXISTS email ON TABLE auth_user TYPE string;
+DEFINE FIELD IF NOT EXISTS password_hash ON TABLE auth_user TYPE string;
+DEFINE FIELD IF NOT EXISTS role ON TABLE auth_user TYPE string ASSERT $value INSIDE ['owner', 'member'];
+DEFINE FIELD IF NOT EXISTS active ON TABLE auth_user TYPE bool DEFAULT true;
+DEFINE FIELD IF NOT EXISTS created ON TABLE auth_user TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE auth_user TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS last_login_at ON TABLE auth_user TYPE option<datetime>;
+DEFINE INDEX IF NOT EXISTS idx_auth_user_email ON TABLE auth_user FIELDS email UNIQUE;
+
+DEFINE TABLE IF NOT EXISTS auth_session SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS user ON TABLE auth_session TYPE record<auth_user>;
+DEFINE FIELD IF NOT EXISTS token_hash ON TABLE auth_session TYPE string;
+DEFINE FIELD IF NOT EXISTS created ON TABLE auth_session TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS last_seen_at ON TABLE auth_session TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS expires_at ON TABLE auth_session TYPE datetime;
+DEFINE FIELD IF NOT EXISTS revoked_at ON TABLE auth_session TYPE option<datetime>;
+DEFINE INDEX IF NOT EXISTS idx_auth_session_token ON TABLE auth_session FIELDS token_hash UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_auth_session_user ON TABLE auth_session FIELDS user;
+
+DEFINE TABLE IF NOT EXISTS auth_command SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS command_id ON TABLE auth_command TYPE record;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE auth_command TYPE record<auth_user>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE auth_command TYPE datetime DEFAULT time::now();
+DEFINE INDEX IF NOT EXISTS idx_auth_command_command ON TABLE auth_command FIELDS command_id UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_auth_command_owner ON TABLE auth_command FIELDS owner_id;
+
+DEFINE TABLE IF NOT EXISTS model_defaults SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE model_defaults TYPE record<auth_user>;
+DEFINE FIELD IF NOT EXISTS default_chat_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS default_transformation_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS large_context_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS default_text_to_speech_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS default_speech_to_text_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS default_embedding_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS default_tools_model ON TABLE model_defaults TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE model_defaults TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE model_defaults TYPE datetime DEFAULT time::now();
+DEFINE INDEX IF NOT EXISTS idx_model_defaults_owner ON TABLE model_defaults FIELDS owner_id UNIQUE;
+
+DEFINE TABLE IF NOT EXISTS content_settings SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE content_settings TYPE record<auth_user>;
+DEFINE FIELD IF NOT EXISTS default_content_processing_engine_doc ON TABLE content_settings TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS default_content_processing_engine_url ON TABLE content_settings TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS default_embedding_option ON TABLE content_settings TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS auto_delete_files ON TABLE content_settings TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS docling_ocr ON TABLE content_settings TYPE option<bool>;
+DEFINE FIELD IF NOT EXISTS docling_formulas ON TABLE content_settings TYPE option<bool>;
+DEFINE FIELD IF NOT EXISTS docling_vision ON TABLE content_settings TYPE option<bool>;
+DEFINE FIELD IF NOT EXISTS youtube_preferred_languages ON TABLE content_settings TYPE option<array<string>>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE content_settings TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE content_settings TYPE datetime DEFAULT time::now();
+DEFINE INDEX IF NOT EXISTS idx_content_settings_owner ON TABLE content_settings FIELDS owner_id UNIQUE;
+
+DEFINE TABLE IF NOT EXISTS default_prompts SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE default_prompts TYPE record<auth_user>;
+DEFINE FIELD IF NOT EXISTS transformation_instructions ON TABLE default_prompts TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE default_prompts TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE default_prompts TYPE datetime DEFAULT time::now();
+DEFINE INDEX IF NOT EXISTS idx_default_prompts_owner ON TABLE default_prompts FIELDS owner_id UNIQUE;
+
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE notebook TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE source TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE source_embedding TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE source_insight TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE note TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE chat_session TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE transformation TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE credential TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE model TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE episode_profile TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE speaker_profile TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE episode TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE reference TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE artifact TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE refers_to TYPE option<record<auth_user>>;
+
+REMOVE INDEX IF EXISTS idx_episode_profile_name ON TABLE episode_profile;
+REMOVE INDEX IF EXISTS idx_speaker_profile_name ON TABLE speaker_profile;
+DEFINE INDEX IF NOT EXISTS idx_episode_profile_name ON TABLE episode_profile FIELDS owner_id, name UNIQUE;
+DEFINE INDEX IF NOT EXISTS idx_speaker_profile_name ON TABLE speaker_profile FIELDS owner_id, name UNIQUE;
+
+DEFINE INDEX IF NOT EXISTS idx_notebook_owner ON TABLE notebook FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_source_owner ON TABLE source FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_source_embedding_owner ON TABLE source_embedding FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_source_insight_owner ON TABLE source_insight FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_note_owner ON TABLE note FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_chat_session_owner ON TABLE chat_session FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_transformation_owner ON TABLE transformation FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_credential_owner ON TABLE credential FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_model_owner ON TABLE model FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_episode_profile_owner ON TABLE episode_profile FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_speaker_profile_owner ON TABLE speaker_profile FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_episode_owner ON TABLE episode FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_reference_owner ON TABLE reference FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_artifact_owner ON TABLE artifact FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_refers_to_owner ON TABLE refers_to FIELDS owner_id;

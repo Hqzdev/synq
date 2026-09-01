@@ -1,0 +1,56 @@
+DEFINE FIELD IF NOT EXISTS status ON TABLE note TYPE option<string> ASSERT $value = NONE OR $value INSIDE ['draft', 'accepted', 'trashed'];
+DEFINE FIELD IF NOT EXISTS generation ON TABLE note FLEXIBLE TYPE option<object>;
+DEFINE FIELD IF NOT EXISTS citations ON TABLE note FLEXIBLE TYPE option<array<object>>;
+DEFINE FIELD IF NOT EXISTS trashed_at ON TABLE note TYPE option<datetime>;
+UPDATE note SET status = 'accepted' WHERE status = NONE;
+
+DEFINE TABLE IF NOT EXISTS ai_task SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE ai_task TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS notebook ON TABLE ai_task TYPE record<notebook>;
+DEFINE FIELD IF NOT EXISTS action ON TABLE ai_task TYPE string;
+DEFINE FIELD IF NOT EXISTS status ON TABLE ai_task TYPE string ASSERT $value INSIDE ['queued', 'running', 'completed', 'failed', 'cancelled'];
+DEFINE FIELD IF NOT EXISTS model_id ON TABLE ai_task TYPE option<record<model>>;
+DEFINE FIELD IF NOT EXISTS parameters ON TABLE ai_task FLEXIBLE TYPE option<object>;
+DEFINE FIELD IF NOT EXISTS material_ids ON TABLE ai_task TYPE option<array<string>>;
+DEFINE FIELD IF NOT EXISTS selected_material_ids ON TABLE ai_task TYPE option<array<string>>;
+DEFINE FIELD IF NOT EXISTS target_type ON TABLE ai_task TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS target_id ON TABLE ai_task TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS command ON TABLE ai_task TYPE option<record<command>>;
+DEFINE FIELD IF NOT EXISTS error ON TABLE ai_task TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE ai_task TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE ai_task TYPE datetime DEFAULT time::now() VALUE time::now();
+DEFINE FIELD IF NOT EXISTS started_at ON TABLE ai_task TYPE option<datetime>;
+DEFINE FIELD IF NOT EXISTS completed_at ON TABLE ai_task TYPE option<datetime>;
+DEFINE INDEX IF NOT EXISTS idx_ai_task_owner ON TABLE ai_task FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_ai_task_notebook ON TABLE ai_task FIELDS notebook;
+DEFINE INDEX IF NOT EXISTS idx_ai_task_status ON TABLE ai_task FIELDS status;
+DEFINE INDEX IF NOT EXISTS idx_ai_task_command ON TABLE ai_task FIELDS command;
+
+DEFINE TABLE IF NOT EXISTS note_revision SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE note_revision TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS note ON TABLE note_revision TYPE record<note>;
+DEFINE FIELD IF NOT EXISTS ai_task ON TABLE note_revision TYPE option<record<ai_task>>;
+DEFINE FIELD IF NOT EXISTS title ON TABLE note_revision TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS content ON TABLE note_revision TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS status ON TABLE note_revision TYPE string;
+DEFINE FIELD IF NOT EXISTS generation ON TABLE note_revision FLEXIBLE TYPE option<object>;
+DEFINE FIELD IF NOT EXISTS citations ON TABLE note_revision FLEXIBLE TYPE option<array<object>>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE note_revision TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE note_revision TYPE datetime DEFAULT time::now() VALUE time::now();
+DEFINE INDEX IF NOT EXISTS idx_note_revision_owner ON TABLE note_revision FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_note_revision_note ON TABLE note_revision FIELDS note;
+
+DEFINE TABLE IF NOT EXISTS source_segment SCHEMAFULL;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE source_segment TYPE option<record<auth_user>>;
+DEFINE FIELD IF NOT EXISTS source ON TABLE source_segment TYPE record<source>;
+DEFINE FIELD IF NOT EXISTS sequence ON TABLE source_segment TYPE int;
+DEFINE FIELD IF NOT EXISTS content ON TABLE source_segment TYPE string;
+DEFINE FIELD IF NOT EXISTS locator ON TABLE source_segment FLEXIBLE TYPE option<object>;
+DEFINE FIELD IF NOT EXISTS created ON TABLE source_segment TYPE datetime DEFAULT time::now();
+DEFINE FIELD IF NOT EXISTS updated ON TABLE source_segment TYPE datetime DEFAULT time::now() VALUE time::now();
+DEFINE INDEX IF NOT EXISTS idx_source_segment_owner ON TABLE source_segment FIELDS owner_id;
+DEFINE INDEX IF NOT EXISTS idx_source_segment_source ON TABLE source_segment FIELDS source;
+
+DEFINE TABLE IF NOT EXISTS episode_notebook TYPE RELATION FROM episode TO notebook;
+DEFINE FIELD IF NOT EXISTS owner_id ON TABLE episode_notebook TYPE option<record<auth_user>>;
+DEFINE INDEX IF NOT EXISTS idx_episode_notebook_owner ON TABLE episode_notebook FIELDS owner_id;

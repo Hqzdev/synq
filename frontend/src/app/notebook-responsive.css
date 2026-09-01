@@ -1,0 +1,23 @@
+.notebook-header-main > :first-child {
+  min-width: 0;
+}
+
+.notebook-header-main [data-slot="inline-edit"] {
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .notebook-header-main {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .notebook-header-actions {
+    align-self: flex-start;
+  }
+
+  .notebook-header-actions button {
+    height: 32px;
+  }
+}
