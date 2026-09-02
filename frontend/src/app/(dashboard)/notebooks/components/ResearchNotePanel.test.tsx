@@ -65,7 +65,8 @@ describe('ResearchNotePanel', () => {
     const onSelectedNoteChange = vi.fn()
     renderPanel({ onSelectedNoteChange })
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'common.notes' }), { target: { value: 'note:second' } })
+    fireEvent.click(screen.getByRole('combobox', { name: 'common.notes' }))
+    fireEvent.click(screen.getByRole('option', { name: 'Second note' }))
 
     expect(onSelectedNoteChange).toHaveBeenCalledWith('note:second')
   })

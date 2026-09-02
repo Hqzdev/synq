@@ -135,7 +135,6 @@ export default function SearchPage() {
 
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Button
-                  variant="brand"
                   onClick={handleAsk}
                   disabled={!ready || !question.trim() || ask.isStreaming}
                   className="flex-1"
@@ -209,7 +208,7 @@ export default function SearchPage() {
                             <Card key={`${result.parent_id}-${index}`} className="motion-enter">
                               <CardHeader className="pb-3">
                                 <CardTitle className="text-base">
-                                  <button onClick={() => openModal(modalType, id)} className="text-left hover:text-brand-violet">
+                                  <button onClick={() => openModal(modalType, id)} className="text-left underline-offset-4 hover:underline">
                                     {result.title}
                                   </button>
                                 </CardTitle>

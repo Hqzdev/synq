@@ -42,7 +42,6 @@ vi.mock('../lib/hooks/use-translation', () => {
 vi.mock('@/lib/hooks/use-auth', () => ({
   useAuth: vi.fn(() => ({
     user: { id: '1', name: 'Test User', email: 'test@example.com', role: 'owner', has_password: true },
-    googleLogin: vi.fn(),
     logout: vi.fn(),
     isLoading: false,
   })),

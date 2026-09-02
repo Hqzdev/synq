@@ -8,6 +8,7 @@ import { GeneratePodcastDialog } from '@/components/podcasts/GeneratePodcastDial
 import { resolvePodcastAssetUrl } from '@/lib/api/podcasts'
 import { sourcesApi } from '@/lib/api/sources'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useModalManager } from '@/lib/hooks/use-modal-manager'
 import { usePodcastEpisodes } from '@/lib/hooks/use-podcasts'
 import { useSearch } from '@/lib/hooks/use-search'
@@ -41,6 +42,10 @@ interface WorkspacePanelProps {
   onRequestNote: (noteId: string, heading?: string) => void
 }
 
+const EMPTY_SOURCE_VALUE = '__synq-empty-source__'
+const EMPTY_NOTE_VALUE = '__synq-empty-note__'
+const EMPTY_EPISODE_VALUE = '__synq-empty-episode__'
+
 function EmptySelection({ label }: { label: string }) {
   return <div className="workspace-empty"><FileQuestion className="size-7" /><span>{label}</span></div>
 }
@@ -70,10 +75,15 @@ function DocumentPanel({ item, sources, onConfigChange }: Pick<WorkspacePanelPro
 
   return (
     <div className="workspace-simple-panel">
-      <select value={sourceId} onChange={(event) => onConfigChange({ source_id: event.target.value || null, page: 1 })}>
-        <option value="">Choose a source</option>
-        {sources.map((entry) => <option key={entry.id} value={entry.id}>{entry.title || 'Untitled source'}</option>)}
-      </select>
+      <Select value={sourceId || EMPTY_SOURCE_VALUE} onValueChange={(value) => onConfigChange({ source_id: value === EMPTY_SOURCE_VALUE ? null : value, page: 1 })}>
+        <SelectTrigger size="sm" className="w-full text-xs">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={EMPTY_SOURCE_VALUE}>Choose a source</SelectItem>
+          {sources.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entry.title || 'Untitled source'}</SelectItem>)}
+        </SelectContent>
+      </Select>
       {isLoading ? <Loader2 className="workspace-spinner size-5" /> : null}
       {!sourceId ? <EmptySelection label="Choose a document or PDF" /> : null}
       {sourceId && !isLoading && !source ? <EmptySelection label="This source is no longer available" /> : null}
@@ -142,10 +152,15 @@ function OutlinePanel({ item, notes = [], onConfigChange, onRequestNote }: Pick<
 
   return (
     <div className="workspace-simple-panel">
-      <select value={noteId} onChange={(event) => onConfigChange({ note_id: event.target.value || null })}>
-        <option value="">Choose a note</option>
-        {notes.map((entry) => <option key={entry.id} value={entry.id}>{entry.title || 'Untitled note'}</option>)}
-      </select>
+      <Select value={noteId || EMPTY_NOTE_VALUE} onValueChange={(value) => onConfigChange({ note_id: value === EMPTY_NOTE_VALUE ? null : value })}>
+        <SelectTrigger size="sm" className="w-full text-xs">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={EMPTY_NOTE_VALUE}>Choose a note</SelectItem>
+          {notes.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entry.title || 'Untitled note'}</SelectItem>)}
+        </SelectContent>
+      </Select>
       <div className="workspace-outline-list">
         {headings.map((heading, index) => <button key={`${heading.title}-${index}`} type="button" style={{ paddingLeft: `${12 + (heading.level - 1) * 14}px` }} onClick={() => onRequestNote(noteId, heading.title)}>{heading.title}</button>)}
         {note && headings.length === 0 ? <EmptySelection label="No Markdown headings" /> : null}
@@ -176,7 +191,7 @@ function PodcastPanel({ item, onConfigChange }: Pick<WorkspacePanelProps, 'item'
 
   return (
     <div className="workspace-simple-panel">
-      <div className="workspace-podcast-picker"><select value={episodeId} onChange={(event) => onConfigChange({ episode_id: event.target.value || null })}><option value="">Choose an episode</option>{episodes.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select><Button variant="outline" size="sm" onClick={() => setCreateOpen(true)}>Create</Button></div>
+      <div className="workspace-podcast-picker"><Select value={episodeId || EMPTY_EPISODE_VALUE} onValueChange={(value) => onConfigChange({ episode_id: value === EMPTY_EPISODE_VALUE ? null : value })}><SelectTrigger size="sm" className="min-w-0 flex-1 text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value={EMPTY_EPISODE_VALUE}>Choose an episode</SelectItem>{episodes.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entry.name}</SelectItem>)}</SelectContent></Select><Button variant="outline" size="sm" onClick={() => setCreateOpen(true)}>Create</Button></div>
       {isLoading ? <Loader2 className="workspace-spinner size-5" /> : null}
       {!episode ? <EmptySelection label="Choose a podcast episode" /> : <div className="workspace-podcast"><Mic className="size-8" /><strong>{episode.name}</strong><span>{episode.job_status ?? 'unknown'}</span>{audioUrl ? <audio controls src={audioUrl} /> : null}</div>}
       <GeneratePodcastDialog open={createOpen} onOpenChange={setCreateOpen} />

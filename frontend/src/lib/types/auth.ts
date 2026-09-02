@@ -31,11 +31,8 @@ export interface AuthStatus {
 
 export interface GoogleAuthConfig {
   enabled: boolean
-  client_id: string | null
-  nonce: string | null
 }
 
-export type GoogleLoginResult =
-  | { status: 'success' }
-  | { status: 'password_required' }
-  | { status: 'error'; error: string }
+export interface GitHubAuthConfig {
+  enabled: boolean
+}

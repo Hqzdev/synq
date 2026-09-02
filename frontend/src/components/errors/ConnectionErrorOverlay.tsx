@@ -32,7 +32,7 @@ export function ConnectionErrorOverlay({
     >
       <Card className="max-w-xl w-full p-8 space-y-6">
         <div className="flex items-center gap-4">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-brand-soft text-brand-violet">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-[8px] bg-muted text-foreground">
             <Server className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
@@ -89,7 +89,7 @@ export function ConnectionErrorOverlay({
           </Collapsible>
 
         <div className="pt-4 border-t">
-          <Button onClick={onRetry} variant="brand" className="w-full" size="lg">
+          <Button onClick={onRetry} className="w-full" size="lg">
             {t('simpleUi.error.retry')}
           </Button>
         </div>

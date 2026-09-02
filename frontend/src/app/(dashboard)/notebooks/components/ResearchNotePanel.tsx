@@ -6,6 +6,7 @@ import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { Plus, Save, StickyNote } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { MarkdownEditor } from '@/components/ui/markdown-editor'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useUpdateNote } from '@/lib/hooks/use-notes'
 import { useTranslation } from '@/lib/hooks/use-translation'
 import type { NoteResponse } from '@/lib/types/api'
@@ -98,14 +99,17 @@ export function ResearchNotePanel({
   return (
     <section className="research-note-panel workspace-panel" onKeyDown={handleKeyDown}>
       <div className="research-note-toolbar">
-        <label className="research-note-picker">
+        <div className="research-note-picker">
           <StickyNote className="size-4" />
-          <span className="sr-only">{t('common.notes')}</span>
-          <select value={selectedNote?.id ?? ''} aria-label={t('common.notes')} disabled={notes.length === 0} onChange={(event) => selectNote(event.target.value)}>
-            {notes.length === 0 ? <option value="">{t('notebooks.noNotesYet')}</option> : null}
-            {notes.map((note) => <option key={note.id} value={note.id}>{note.title || t('sources.untitledNote')}</option>)}
-          </select>
-        </label>
+          <Select value={selectedNote?.id} disabled={notes.length === 0} onValueChange={selectNote}>
+            <SelectTrigger size="sm" className="w-[min(100%,260px)] border-0 bg-transparent px-2 text-xs text-[var(--workspace-muted)]" aria-label={t('common.notes')}>
+              <SelectValue placeholder={t('notebooks.noNotesYet')} />
+            </SelectTrigger>
+            <SelectContent>
+              {notes.map((note) => <SelectItem key={note.id} value={note.id}>{note.title || t('sources.untitledNote')}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
         <div className="research-note-actions">
           <Button variant="ghost" size="sm" onClick={save} disabled={!isDirty || updateNote.isPending}><Save className="size-4" /><span>{updateNote.isPending ? t('common.saving') : isDirty ? t('common.save') : t('workspace.saved')}</span></Button>
           <Button variant="ghost" size="sm" onClick={() => setCreateOpen(true)}><Plus className="size-4" /><span>{t('common.writeNote')}</span></Button>

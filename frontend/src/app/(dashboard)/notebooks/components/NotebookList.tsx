@@ -51,7 +51,7 @@ export function NotebookList({
         title={emptyTitle ?? t('common.noResults')}
         description={emptyDescription ?? t('chat.startByCreating')}
         action={onAction && actionLabel ? (
-          <Button onClick={onAction} variant="brand" className="mt-4">
+          <Button onClick={onAction} className="mt-4">
             <Plus className="h-4 w-4 mr-2" />
             {actionLabel}
           </Button>

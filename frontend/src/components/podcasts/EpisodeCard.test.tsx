@@ -38,7 +38,14 @@ function makeEpisode(): PodcastEpisode {
 
 describe('EpisodeCard simple details', () => {
   it('shows the user-facing format and speakers without technical model names', () => {
-    render(<EpisodeCard episode={makeEpisode()} onDelete={vi.fn()} />)
+    render(
+      <EpisodeCard
+        episode={makeEpisode()}
+        onDelete={vi.fn()}
+        notebooks={[]}
+        onNotebookChange={vi.fn()}
+      />
+    )
     fireEvent.click(screen.getByText('podcasts.details'))
 
     expect(screen.getAllByText('Interview').length).toBeGreaterThan(0)
@@ -46,5 +53,22 @@ describe('EpisodeCard simple details', () => {
     expect(screen.queryByText('openai / gpt-4o')).toBeNull()
     expect(screen.queryByText('elevenlabs / eleven_turbo')).toBeNull()
     expect(screen.queryByText('voice-1')).toBeNull()
+  })
+
+  it('assigns an episode to a notebook through the SYNQ menu', () => {
+    const onNotebookChange = vi.fn()
+
+    render(
+      <EpisodeCard
+        episode={makeEpisode()}
+        onDelete={vi.fn()}
+        notebooks={[{ id: 'notebook:1', name: 'Policy review' }]}
+        onNotebookChange={onNotebookChange}
+      />
+    )
+    fireEvent.click(screen.getByRole('combobox', { name: 'podcasts.selectNotebook' }))
+    fireEvent.click(screen.getByRole('option', { name: 'Policy review' }))
+
+    expect(onNotebookChange).toHaveBeenCalledWith('episode:1', 'notebook:1')
   })
 })

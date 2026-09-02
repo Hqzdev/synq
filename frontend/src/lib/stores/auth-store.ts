@@ -6,8 +6,8 @@ import type {
   AuthSession,
   AuthStatus,
   AuthUser,
+  GitHubAuthConfig,
   GoogleAuthConfig,
-  GoogleLoginResult,
   LoginCredentials,
   RegistrationCredentials,
 } from '@/lib/types/auth'
@@ -37,10 +37,7 @@ interface AuthState {
   login: (credentials: LoginCredentials) => Promise<boolean>
   register: (credentials: RegistrationCredentials) => Promise<boolean>
   getGoogleConfig: () => Promise<GoogleAuthConfig | null>
-  googleLogin: (
-    credential: string,
-    currentPassword?: string,
-  ) => Promise<GoogleLoginResult>
+  getGitHubConfig: () => Promise<GitHubAuthConfig | null>
   logout: () => Promise<void>
   checkAuth: () => Promise<boolean>
 }
@@ -177,37 +174,13 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      googleLogin: async (credential, currentPassword) => {
-        set({ isLoading: true })
+      getGitHubConfig: async () => {
         try {
-          const session = await authRequest<AuthSession>('/google', {
-            method: 'POST',
-            body: JSON.stringify({
-              credential,
-              ...(currentPassword
-                ? { current_password: currentPassword }
-                : {}),
-            }),
+          return await authRequest<GitHubAuthConfig>('/github/config', {
+            headers: { 'Cache-Control': 'no-store' },
           })
-          set({
-            isAuthenticated: true,
-            user: session.user,
-            isLoading: false,
-            lastAuthCheck: Date.now(),
-            registrationRequired: false,
-            error: null,
-          })
-          return { status: 'success' }
-        } catch (error) {
-          set({ isLoading: false })
-          if (
-            error instanceof AuthRequestError &&
-            error.status === 428 &&
-            error.code === 'google_link_password_required'
-          ) {
-            return { status: 'password_required' }
-          }
-          return { status: 'error', error: errorKey(error) }
+        } catch {
+          return null
         }
       },
 

@@ -216,6 +216,7 @@ export function useAsk() {
       console.error('Ask error:', error)
 
       if (mountedRef.current) {
+        clearStreamTimeout()
         setState(prev => ({
           ...prev,
           isStreaming: false,
@@ -227,7 +228,7 @@ export function useAsk() {
         description: getApiErrorMessage(errorMessage, (key) => t(key))
       })
     }
-  }, [t, stopStreaming, armStreamTimeout])
+  }, [t, stopStreaming, armStreamTimeout, clearStreamTimeout])
 
   const reset = useCallback(() => {
     clearStreamTimeout()

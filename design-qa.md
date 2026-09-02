@@ -58,6 +58,74 @@ No visual iteration was possible. The implementation was updated from the suppli
 - Compare source and implementation in one combined visual input.
 
 final result: blocked
+
+---
+
+# Design QA: Vercel-inspired authentication
+
+## Comparison Target
+
+- Source visual truth: \`/var/folders/yb/rjltyvqj4r53lq1zg_s081fc0000gn/T/codex-clipboard-7d68a9a2-2498-448d-8e9f-78aad2b29877.png\` and \`/var/folders/yb/rjltyvqj4r53lq1zg_s081fc0000gn/T/codex-clipboard-b9f74ba4-02f5-49fa-b146-5e6c185a1100.png\`
+- Implementation screenshot: Codex in-app Browser capture of \`http://localhost:3000/login\`, tab 2
+- Desktop viewport: 1117 × 896 CSS pixels at device pixel ratio 2
+- Mobile viewport: 390 × 844 CSS pixels at device pixel ratio 2
+- Source pixels: 4832 × 2756, displayed reference normalized to 2048 × 1168
+- Density normalization: compared by CSS layout proportions, excluding browser chrome
+- State: empty email step for login, password step after a valid email, and initial registration form
+
+## Full-view Comparison Evidence
+
+The implementation preserves the reference composition: a full-height neutral surface, compact top navigation, centered narrow login content, minimal borders, and a restrained footer. Registration uses the distinct bordered card from the second reference. SYNQ branding and the supported authentication methods intentionally replace Vercel branding and unsupported provider controls.
+
+## Focused Region Comparison Evidence
+
+The centered title, 304-pixel form column, input/button rhythm, header action, registration card, and footer were checked against the supplied reference images. No focused crop was required because the target contains no photographic or illustrative assets. The SYNQ logo is the existing product asset and provider actions use the official Google and GitHub marks.
+
+## Findings
+
+No actionable P0, P1, or P2 findings.
+
+## Required Fidelity Surfaces
+
+- Fonts and typography: existing Geist font tokens retain the reference's compact sans-serif hierarchy; headings, fields, labels, and footer remain legible at desktop and mobile widths.
+- Spacing and layout rhythm: the login flow is centered without a card, while registration uses a thin 12-pixel-radius card; no overlap or clipping appeared at 390-pixel mobile width.
+- Colors and visual tokens: the light token set follows the white, neutral, black-action reference; the inspected dark mode is an intentionally equivalent neutral inversion.
+- Image quality and asset fidelity: no new imagery was required. Existing SYNQ branding is sharp and no custom CSS or SVG artwork replaces a reference asset.
+- Copy and content: Vercel-specific copy, providers, testimonials, and legal links are replaced by coherent SYNQ copy and the existing Privacy route.
+- States and interactions: email advances locally to password while retaining its value; the email summary returns to the first step; registration fields are all directly available; loading, disabled, error, and password-visibility states remain implemented.
+- Accessibility: controls retain labels, visible focus rules, semantic buttons and links, password disclosure state, and practical 40-pixel mobile targets.
+
+## Primary Interactions
+
+- Verified email entry and the transition to the password step in the browser.
+- Verified the retained email/back action in component tests.
+- Verified immediate registration fields, password mismatch validation, and valid registration submission in component tests.
+- Checked the browser console: no errors.
+
+## Comparison History
+
+- Pass 1: replaced the former two-column onboarding layout with the centered Vercel-inspired layout, then captured desktop and 390-pixel mobile renders. No P0/P1/P2 visual issues were found.
+- Pass 2: verified the official Google button in filled-black “Continue with Google” mode. Browsers with an active Google account may render a Google-controlled personalized account variant; the surrounding layout and dark-mode contrast passed.
+- Pass 3: added a native GitHub sign-in action. It is visible on login and registration at the same 304-pixel width, with an accessible label, compact GitHub icon, high-contrast dark-mode treatment, and the email divider following both providers on registration.
+- Pass 4: replaced the provider-rendered Google account tile with a custom SYNQ Google button. The button uses the official Google mark, matches the GitHub control's spacing and contrast, and the server-side OAuth start endpoint returns a verified redirect response without completing account authorization.
+- Pass 5: placed Google and GitHub before email on the login screen. The inspected accessibility tree confirms the order Google, GitHub, neutral “or continue with email” divider, then the email form. Both provider buttons use the same light treatment in light mode.
+- Pass 6: added an immediate social-redirect loading state. The selected provider action and the email action expose a spinner and redirect label while all login actions are disabled; component coverage verifies the email action state.
+
+## Implementation Checklist
+
+- [x] Centered login and card-based registration layouts
+- [x] Two-step email/password login
+- [x] Direct registration form
+- [x] Optional custom Google redirect action
+- [x] Light and dark token variants
+- [x] Desktop and mobile browser checks
+- [x] Lint, focused tests, and production build
+
+## Follow-up Polish
+
+- [P3] Add screenshots from a light-preference browser profile if a future visual-regression suite is introduced.
+
+final result: passed
 # Design QA: Modular notebook workspace
 
 ## Evidence

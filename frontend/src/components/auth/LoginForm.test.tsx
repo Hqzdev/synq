@@ -19,7 +19,11 @@ vi.mock('@/components/auth/AuthShell', () => ({
 }))
 
 vi.mock('@/components/auth/GoogleAuthPanel', () => ({
-  GoogleAuthPanel: () => null,
+  GoogleAuthPanel: ({ onRedirectStart }: { onRedirectStart?: () => void }) => <button type="button" onClick={onRedirectStart}>start-google</button>,
+}))
+
+vi.mock('@/components/auth/GitHubAuthPanel', () => ({
+  GitHubAuthPanel: ({ onRedirectStart }: { onRedirectStart?: () => void }) => <button type="button" onClick={onRedirectStart}>start-github</button>,
 }))
 
 vi.mock('@/lib/config', () => ({
@@ -48,13 +52,28 @@ describe('LoginForm', () => {
     login.mockResolvedValue(true)
   })
 
-  it('keeps the loading state active after a successful login until navigation unmounts the form', async () => {
+  it('keeps the email while moving between the email and password steps', async () => {
     render(<LoginForm />)
 
     const email = await screen.findByLabelText('auth.emailLabel')
-    const password = screen.getByLabelText('auth.passwordLabel')
     fireEvent.change(email, { target: { value: 'user@example.com' } })
-    fireEvent.change(password, { target: { value: 'secret' } })
+    fireEvent.click(screen.getByRole('button', { name: 'auth.continueWithEmail' }))
+
+    expect(screen.getByLabelText('auth.passwordLabel')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'user@example.com' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'user@example.com' }))
+
+    expect(screen.getByLabelText('auth.emailLabel')).toHaveValue('user@example.com')
+  })
+
+  it('keeps the loading state active after a successful password submission until navigation unmounts the form', async () => {
+    render(<LoginForm />)
+
+    const email = await screen.findByLabelText('auth.emailLabel')
+    fireEvent.change(email, { target: { value: 'user@example.com' } })
+    fireEvent.click(screen.getByRole('button', { name: 'auth.continueWithEmail' }))
+    fireEvent.change(screen.getByLabelText('auth.passwordLabel'), { target: { value: 'secret' } })
     fireEvent.click(screen.getByRole('button', { name: 'auth.signIn' }))
 
     await waitFor(() => expect(login).toHaveBeenCalledWith({
@@ -64,6 +83,15 @@ describe('LoginForm', () => {
 
     const submit = screen.getByRole('button', { name: 'auth.signingIn' })
     expect(submit).toBeDisabled()
+    expect(screen.getByTestId('loading-spinner')).toBeInTheDocument()
+  })
+
+  it('shows a loading state on the email action when a social redirect starts', async () => {
+    render(<LoginForm />)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'start-google' }))
+
+    expect(screen.getByRole('button', { name: 'auth.redirectingToProvider' })).toBeDisabled()
     expect(screen.getByTestId('loading-spinner')).toBeInTheDocument()
   })
 })

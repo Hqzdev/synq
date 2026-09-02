@@ -37,7 +37,9 @@ describe('ProviderPickerDialog', () => {
       target: { value: 'anth' },
     })
     expect(screen.queryByRole('button', { name: /OpenAI/ })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Anthropic/ }))
+    const providerButton = screen.getByRole('button', { name: /Anthropic/ })
+    expect(providerButton).toHaveClass('rounded-[8px]', 'bg-card')
+    fireEvent.click(providerButton)
     expect(onOpenChange).toHaveBeenCalledWith(false)
     expect(onSelect).toHaveBeenCalledWith(providers[1])
   })

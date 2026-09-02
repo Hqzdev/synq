@@ -257,7 +257,11 @@ app.add_middleware(
         "/api/auth/register",
         "/api/auth/login",
         "/api/auth/google/config",
-        "/api/auth/google",
+        "/api/auth/google/start",
+        "/api/auth/google/callback",
+        "/api/auth/github/config",
+        "/api/auth/github/start",
+        "/api/auth/github/callback",
         "/api/config",
     ],
 )

@@ -256,7 +256,7 @@ export function NotebookWorkspace(props: NotebookWorkspaceProps) {
       )}
 
       <DropdownMenu>
-        <DropdownMenuTrigger asChild><Button className="workspace-add-button" size="icon" disabled={!workspace.hasSpace} aria-label={t('workspace.addWindow')}><Plus className="size-5" /></Button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild><Button className="notebook-workspace-add-button" size="icon" disabled={!workspace.hasSpace} aria-label={t('workspace.addWindow')}><Plus className="size-5" /></Button></DropdownMenuTrigger>
         <DropdownMenuContent side="top" align="end" className="workspace-window-catalog">
           {WORKSPACE_WINDOW_TYPES.map((type) => <DropdownMenuItem key={type} onSelect={() => addWindow(type)}><span className={`workspace-catalog-dot workspace-catalog-${type}`} />{windowLabels[type]}</DropdownMenuItem>)}
         </DropdownMenuContent>

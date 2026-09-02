@@ -34,7 +34,7 @@
 }
 
 .notebook-source-row:hover {
-  background: color-mix(in srgb, var(--workspace-violet) 4%, var(--workspace-panel));
+  background: var(--workspace-surface);
 }
 
 .notebook-source-index {
@@ -43,10 +43,10 @@
   height: 24px;
   place-items: center;
   margin-top: 1px;
-  border: 1px solid color-mix(in srgb, var(--workspace-violet) 42%, transparent);
+  border: 1px solid var(--workspace-line);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--workspace-violet) 5%, transparent);
-  color: var(--workspace-violet);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
   font-family: var(--font-geist-mono);
   font-size: 10px;
   font-weight: 650;
@@ -104,12 +104,12 @@
   padding: 0 18px;
   border-top: 1px solid var(--workspace-line);
   border-radius: 0;
-  color: var(--workspace-violet);
+  color: var(--workspace-ink);
   font-size: 12px;
   font-weight: 600;
 }
 
 .notebook-add-source-link:hover {
-  background: color-mix(in srgb, var(--workspace-violet) 7%, transparent);
-  color: var(--workspace-violet);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
 }

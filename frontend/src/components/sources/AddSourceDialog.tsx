@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -69,6 +69,7 @@ interface AddSourceDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   defaultNotebookId?: string
+  droppedFiles?: File[]
 }
 
 interface ProcessingState {
@@ -86,7 +87,8 @@ interface BatchProgress {
 export function AddSourceDialog({ 
   open, 
   onOpenChange, 
-  defaultNotebookId 
+  defaultNotebookId,
+  droppedFiles = [],
 }: AddSourceDialogProps) {
   const { t } = useTranslation()
 
@@ -103,12 +105,13 @@ export function AddSourceDialog({
 
   // Cleanup timeouts to prevent memory leaks
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const processedDroppedFilesRef = useRef<File[] | null>(null)
 
   // API hooks
   const createSource = useCreateSource()
   const { data: notebooks = [], isLoading: notebooksLoading } = useNotebooks()
-  const { data: transformations = [] } = useTransformations()
-  const { data: settings } = useSettings()
+  const { data: transformations = [], isLoading: transformationsLoading } = useTransformations()
+  const { data: settings, isLoading: settingsLoading } = useSettings()
 
   // Form setup
   const {
@@ -352,8 +355,7 @@ export function AddSourceDialog({
     }
   }
 
-  // Dialog management
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     // Clear any pending timeouts
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
@@ -378,7 +380,70 @@ export function AddSourceDialog({
     }
 
     onOpenChange(false)
-  }
+  }, [defaultNotebookId, onOpenChange, reset, transformations])
+
+  const submitDroppedFiles = useCallback(async (files: File[]) => {
+    const defaultTransformations = transformations
+      .filter((transformation) => transformation.apply_default)
+      .map((transformation) => transformation.id)
+    const embed = settings?.default_embedding_option === 'always' || settings?.default_embedding_option === 'ask'
+    const results = { success: 0, failed: 0 }
+
+    setProcessing(true)
+    setProcessingStatus({ message: t('sources.processingFiles') })
+    setBatchProgress({ total: files.length, completed: 0, failed: 0 })
+
+    for (const file of files) {
+      setBatchProgress((progress) => progress ? { ...progress, currentItem: file.name } : null)
+      try {
+        const request: CreateSourceRequest & { file: File } = {
+          type: 'upload',
+          notebooks: defaultNotebookId ? [defaultNotebookId] : [],
+          transformations: defaultTransformations,
+          embed,
+          delete_source: false,
+          async_processing: true,
+          file,
+        }
+        await createSource.mutateAsync(request)
+        results.success += 1
+      } catch {
+        results.failed += 1
+      }
+      setBatchProgress((progress) => progress ? {
+        ...progress,
+        completed: results.success,
+        failed: results.failed,
+      } : null)
+    }
+
+    if (results.failed === 0) {
+      toast.success(t('sources.batchSuccess', { count: results.success }))
+    } else if (results.success === 0) {
+      toast.error(t('sources.batchFailed', { count: results.failed }))
+    } else {
+      toast.warning(t('sources.batchPartial', { success: results.success.toString(), failed: results.failed.toString() }))
+    }
+
+    handleClose()
+  }, [createSource, defaultNotebookId, handleClose, settings, t, transformations])
+
+  useEffect(() => {
+    if (!open || droppedFiles.length === 0 || settingsLoading || transformationsLoading || processedDroppedFilesRef.current === droppedFiles) return
+
+    processedDroppedFilesRef.current = droppedFiles
+    if (droppedFiles.length > MAX_BATCH_SIZE) {
+      toast.error(t('sources.maxFilesAllowed', { count: MAX_BATCH_SIZE }))
+      handleClose()
+      return
+    }
+
+    void submitDroppedFiles(droppedFiles)
+  }, [droppedFiles, handleClose, open, settingsLoading, submitDroppedFiles, t, transformationsLoading])
+
+  useEffect(() => {
+    if (!open) processedDroppedFilesRef.current = null
+  }, [open])
 
   // Processing view
   if (processing) {
@@ -510,7 +575,6 @@ export function AddSourceDialog({
             <div className="flex gap-2">
               <Button
                 type="submit"
-                variant="brand"
                 disabled={!formValid || createSource.isPending}
                 className="min-w-[120px]"
               >

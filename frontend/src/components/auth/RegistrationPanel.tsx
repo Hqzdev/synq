@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import { AlertCircle, Eye, EyeOff } from 'lucide-react'
 
 import { AuthShell } from '@/components/auth/AuthShell'
+import { GitHubAuthPanel } from '@/components/auth/GitHubAuthPanel'
 import { GoogleAuthPanel } from '@/components/auth/GoogleAuthPanel'
 import { useAuth } from '@/lib/hooks/use-auth'
 import { useTranslation } from '@/lib/hooks/use-translation'
@@ -37,8 +37,10 @@ export function RegistrationPanel() {
   const displayedError = validationError || error
 
   return (
-    <AuthShell mode="register" eyebrow={t('auth.registerEyebrow')} title={t('auth.registerHeading')} description={t('auth.registerDescription')}>
-      <GoogleAuthPanel mode="register" />
+    <AuthShell mode="register" title={t('auth.registerHeading')} description={t('auth.registerDescription')}>
+      <GoogleAuthPanel />
+      <GitHubAuthPanel />
+      <div className={styles.authDivider}><span>{t('auth.orContinueWithEmail')}</span></div>
       <form className={styles.authForm} onSubmit={handleSubmit}>
         <div className={styles.fieldGroup}>
           <label htmlFor="register-name">{t('auth.nameLabel')}</label>
@@ -63,7 +65,6 @@ export function RegistrationPanel() {
         {displayedError ? <div className={styles.formError} role="alert"><AlertCircle aria-hidden="true" size={17} /><span>{t(displayedError)}</span></div> : null}
         <button className={styles.primaryButton} type="submit" disabled={isLoading || !name.trim() || !email.trim() || !password || !confirmation}>{isLoading ? t('auth.creatingAccount') : t('auth.createAccount')}</button>
         <p className={styles.registrationNote}>{t('auth.registrationPrivacy')}</p>
-        <p className={styles.formSwitch}>{t('auth.alreadyHaveWorkspace')} <Link href="/login">{t('auth.signIn')}</Link></p>
       </form>
     </AuthShell>
   )

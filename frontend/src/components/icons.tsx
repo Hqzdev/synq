@@ -22,6 +22,7 @@ import {
   CheckCircle2 as SourceCheckCircle2,
   CheckCircleIcon as SourceCheckCircleIcon,
   CheckIcon as SourceCheckIcon,
+  ChartNoAxesCombined as SourceChartNoAxesCombined,
   ChevronDown as SourceChevronDown,
   ChevronDownIcon as SourceChevronDownIcon,
   ChevronLeft as SourceChevronLeft,
@@ -52,6 +53,8 @@ import {
   FileQuestion as SourceFileQuestion,
   FileText as SourceFileText,
   FileTextIcon as SourceFileTextIcon,
+  FolderOpen as SourceFolderOpen,
+  Headphones as SourceHeadphones,
   InfoIcon as SourceInfoIcon,
   Key as SourceKey,
   Languages as SourceLanguages,
@@ -136,6 +139,7 @@ export const CheckCircle = createIcon(SourceCheckCircle)
 export const CheckCircle2 = createIcon(SourceCheckCircle2)
 export const CheckCircleIcon = createIcon(SourceCheckCircleIcon)
 export const CheckIcon = createIcon(SourceCheckIcon)
+export const ChartNoAxesCombined = createIcon(SourceChartNoAxesCombined)
 export const ChevronDown = createIcon(SourceChevronDown)
 export const ChevronDownIcon = createIcon(SourceChevronDownIcon)
 export const ChevronLeft = createIcon(SourceChevronLeft)
@@ -166,6 +170,8 @@ export const FileIcon = createIcon(SourceFileIcon)
 export const FileQuestion = createIcon(SourceFileQuestion)
 export const FileText = createIcon(SourceFileText)
 export const FileTextIcon = createIcon(SourceFileTextIcon)
+export const FolderOpen = createIcon(SourceFolderOpen)
+export const Headphones = createIcon(SourceHeadphones)
 export const InfoIcon = createIcon(SourceInfoIcon)
 export const Key = createIcon(SourceKey)
 export const Languages = createIcon(SourceLanguages)

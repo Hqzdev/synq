@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkDirective from 'remark-directive'
 import remarkGfm from 'remark-gfm'
@@ -16,6 +16,7 @@ import {
   Menu,
   Moon,
   Search,
+  Send,
   Sun,
   X,
 } from 'lucide-react'
@@ -60,26 +61,93 @@ export function DocsPage({ article, manifest, sections, adjacent }: DocsPageProp
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchRecords, setSearchRecords] = useState<DocumentationSearchRecord[]>([])
-  const [searchStatus, setSearchStatus] = useState<'idle' | 'loading' | 'ready'>('idle')
+  const [searchStatus, setSearchStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
+  const [askOpen, setAskOpen] = useState(false)
+  const [askQuery, setAskQuery] = useState('')
+  const [askSubmittedQuery, setAskSubmittedQuery] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [pageCopied, setPageCopied] = useState(false)
   const [activeHeading, setActiveHeading] = useState(article.headings[0]?.id ?? '')
+  const searchLoadedRef = useRef(false)
+  const searchRequestRef = useRef<Promise<void> | null>(null)
+  const askButtonRef = useRef<HTMLButtonElement>(null)
+  const askInputRef = useRef<HTMLTextAreaElement>(null)
+  const askPanelRef = useRef<HTMLElement>(null)
 
   const searchResults = useMemo(
     () => searchDocumentation(searchRecords, searchQuery).slice(0, 9),
     [searchQuery, searchRecords],
   )
 
-  const openSearch = useCallback(() => {
-    setSearchOpen(true)
-    if (searchStatus !== 'idle') return
+  const askResults = useMemo(
+    () => searchDocumentation(searchRecords, askSubmittedQuery).slice(0, 8),
+    [askSubmittedQuery, searchRecords],
+  )
+
+  const loadSearchRecords = useCallback(() => {
+    if (searchLoadedRef.current) return Promise.resolve()
+    if (searchRequestRef.current) return searchRequestRef.current
     setSearchStatus('loading')
-    void apiClient
+    const request = apiClient
       .get<DocumentationSearchRecord[]>('/docs/search-index', { baseURL: window.location.origin })
-      .then((response) => setSearchRecords(response.data))
-      .catch(() => setSearchRecords([]))
-      .finally(() => setSearchStatus('ready'))
-  }, [searchStatus])
+      .then((response) => {
+        setSearchRecords(response.data)
+        setSearchStatus('ready')
+        searchLoadedRef.current = true
+      })
+      .catch(() => {
+        setSearchRecords([])
+        setSearchStatus('error')
+      })
+      .finally(() => {
+        searchRequestRef.current = null
+      })
+    searchRequestRef.current = request
+    return request
+  }, [])
+
+  const openSearch = useCallback(() => {
+    setAskOpen(false)
+    setSearchOpen(true)
+    void loadSearchRecords()
+  }, [loadSearchRecords])
+
+  const openAsk = useCallback(() => {
+    setSearchOpen(false)
+    setSidebarOpen(false)
+    setAskOpen(true)
+    void loadSearchRecords()
+  }, [loadSearchRecords])
+
+  const closeAsk = useCallback(() => {
+    setAskOpen(false)
+    window.requestAnimationFrame(() => askButtonRef.current?.focus())
+  }, [])
+
+  const submitAsk = useCallback((event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const query = askQuery.trim()
+    if (!query || searchStatus !== 'ready') return
+    setAskSubmittedQuery(query)
+    setAskQuery('')
+  }, [askQuery, searchStatus])
+
+  const handleAskPanelKeyDown = useCallback((event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Tab') return
+    const focusable = Array.from(
+      askPanelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), textarea:not([disabled])') ?? [],
+    )
+    if (focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }, [])
 
   useEffect(() => setMounted(true), [])
 
@@ -90,13 +158,22 @@ export function DocsPage({ article, manifest, sections, adjacent }: DocsPageProp
         openSearch()
       }
       if (event.key === 'Escape') {
+        if (askOpen) {
+          closeAsk()
+          return
+        }
         setSearchOpen(false)
         setSidebarOpen(false)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openSearch])
+  }, [askOpen, closeAsk, openSearch])
+
+  useEffect(() => {
+    if (!askOpen) return
+    window.requestAnimationFrame(() => askInputRef.current?.focus())
+  }, [askOpen])
 
   useEffect(() => {
     if (!searchOpen && !sidebarOpen) return
@@ -261,7 +338,130 @@ export function DocsPage({ article, manifest, sections, adjacent }: DocsPageProp
         </aside>
       </div>
 
-      <Link className={styles.askButton} href="/search">{labels.askSynq}</Link>
+      <button
+        ref={askButtonRef}
+        className={styles.askButton}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={askOpen}
+        onClick={openAsk}
+      >
+        {labels.askSynq}
+      </button>
+
+      {askOpen && (
+        <section
+          ref={askPanelRef}
+          className={styles.askPanel}
+          role="dialog"
+          aria-labelledby="docs-ask-title"
+          onKeyDown={handleAskPanelKeyDown}
+        >
+          <header className={styles.askPanelHeader}>
+            <div className={styles.askIdentity}>
+              <span className={styles.askIdentityMark}><BrandMark /></span>
+              <div>
+                <h2 id="docs-ask-title">{labels.askTitle}</h2>
+                <span>{labels.askEyebrow}</span>
+              </div>
+            </div>
+            <button type="button" aria-label={labels.askClose} onClick={closeAsk}><X aria-hidden="true" size={18} /></button>
+          </header>
+
+          <div className={styles.askConversation} aria-live="polite">
+            <div className={`${styles.askMessage} ${styles.askMessageAssistant}`}>
+              <span className={styles.askAvatar}><BrandMark /></span>
+              <div className={styles.askBubble}>
+                <strong>{labels.askGreeting}</strong>
+                <p>{labels.askDescription}</p>
+              </div>
+            </div>
+
+            {askSubmittedQuery && (
+              <div className={`${styles.askMessage} ${styles.askMessageUser}`}>
+                <div className={styles.askBubble}><p>{askSubmittedQuery}</p></div>
+              </div>
+            )}
+
+            {searchStatus === 'loading' && (
+              <div className={`${styles.askMessage} ${styles.askMessageAssistant}`}>
+                <span className={styles.askAvatar}><BrandMark /></span>
+                <div className={styles.askBubble}><p>{labels.askLoading}</p></div>
+              </div>
+            )}
+
+            {searchStatus === 'error' && (
+              <div className={`${styles.askMessage} ${styles.askMessageAssistant}`}>
+                <span className={styles.askAvatar}><BrandMark /></span>
+                <div className={styles.askBubble}>
+                  <p>{labels.askError}</p>
+                  <button type="button" onClick={() => void loadSearchRecords()}>{labels.askRetry}</button>
+                </div>
+              </div>
+            )}
+
+            {searchStatus === 'ready' && askSubmittedQuery && askResults.length === 0 && (
+              <div className={`${styles.askMessage} ${styles.askMessageAssistant}`}>
+                <span className={styles.askAvatar}><BrandMark /></span>
+                <div className={styles.askBubble}><p>{labels.askNoMatches}</p></div>
+              </div>
+            )}
+
+            {searchStatus === 'ready' && askResults.length > 0 && (
+              <div className={`${styles.askMessage} ${styles.askMessageAssistant}`}>
+                <span className={styles.askAvatar}><BrandMark /></span>
+                <div className={`${styles.askBubble} ${styles.askResults}`}>
+                  <div className={styles.askResultsHeader}>
+                    <h3>{labels.askResults}</h3>
+                    <span>{askResults.length} {labels.askResultCount}</span>
+                  </div>
+                  <div className={styles.askResultList}>
+                    {askResults.map((result) => {
+                      const headingHash = result.matchedHeading ? `#${documentationHeadingId(result.matchedHeading)}` : ''
+                      return (
+                        <Link href={`/docs/${result.record.slug}${headingHash}`} key={result.record.slug} onClick={closeAsk}>
+                          <span className={styles.askResultTitle}>{result.record.title}<ArrowRight aria-hidden="true" size={15} /></span>
+                          {result.matchedHeading && <small>{labels.askMatchedSection}: {result.matchedHeading}</small>}
+                          <p>{result.excerpt}</p>
+                        </Link>
+                      )
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <form className={styles.askComposer} onSubmit={submitAsk}>
+            <div className={styles.askComposerField}>
+              <label className={styles.srOnly} htmlFor="docs-ask-query">{labels.askTitle}</label>
+              <textarea
+                ref={askInputRef}
+                id="docs-ask-query"
+                rows={1}
+                value={askQuery}
+                placeholder={labels.askPlaceholder}
+                onChange={(event) => setAskQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                    event.preventDefault()
+                    event.currentTarget.form?.requestSubmit()
+                  }
+                }}
+              />
+              <button
+                type="submit"
+                aria-label={labels.askSubmit}
+                title={labels.askSubmit}
+                disabled={!askQuery.trim() || searchStatus !== 'ready'}
+              >
+                <Send aria-hidden="true" size={17} />
+              </button>
+            </div>
+            <span>{labels.askHint}</span>
+          </form>
+        </section>
+      )}
 
       {searchOpen && (
         <div className={styles.searchOverlay} role="dialog" aria-modal="true" aria-label={labels.searchDialog} onMouseDown={(event) => {
@@ -280,12 +480,13 @@ export function DocsPage({ article, manifest, sections, adjacent }: DocsPageProp
             </div>
             <div className={styles.searchResults}>
               {searchStatus === 'loading' && <p>{labels.loadingSearch}</p>}
+              {searchStatus === 'error' && <p>{labels.askError}</p>}
               {searchStatus === 'ready' && !searchQuery && <p>{labels.searchHint}</p>}
               {searchStatus === 'ready' && searchQuery && searchResults.length === 0 && <p>{labels.noMatches}</p>}
               {searchResults.map((result) => (
-                <Link href={`/docs/${result.slug}`} key={result.slug} onClick={() => setSearchOpen(false)}>
+                <Link href={`/docs/${result.record.slug}`} key={result.record.slug} onClick={() => setSearchOpen(false)}>
                   <FileText aria-hidden="true" size={17} />
-                  <span><strong>{result.title}</strong><small>{result.description}</small></span>
+                  <span><strong>{result.record.title}</strong><small>{result.record.description}</small></span>
                 </Link>
               ))}
             </div>

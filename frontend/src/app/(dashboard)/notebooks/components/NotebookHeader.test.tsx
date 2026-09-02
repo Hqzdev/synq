@@ -38,13 +38,13 @@ describe('NotebookHeader', () => {
     updateNotebook.mutateAsync.mockReset()
   })
 
-  it('renders a branded summary action separately from notebook actions', () => {
+  it('renders the primary summary action separately from notebook actions', () => {
     render(<NotebookHeader notebook={notebook} />)
 
     const summaryButton = screen.getByRole('button', { name: 'aiSummary.create' })
     const actionsButton = screen.getByRole('button', { name: 'common.actions' })
 
-    expect(summaryButton).toHaveClass('brand-action', 'notebook-summary-button')
+    expect(summaryButton).toHaveClass('bg-primary', 'notebook-summary-button')
     expect(summaryButton.querySelector('svg')).toBeNull()
     expect(actionsButton).toHaveClass('notebook-topbar-menu')
     expect(actionsButton).toHaveAttribute('aria-haspopup', 'menu')

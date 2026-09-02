@@ -4,8 +4,6 @@ import { ProviderSection } from './ProviderSection'
 import { ProviderInfo } from '@/lib/api/providers'
 import { Credential } from '@/lib/api/credentials'
 
-// useTranslation is mocked globally in setup.ts (t returns the key string)
-
 vi.mock('./CredentialFormDialog', () => ({
   CredentialFormDialog: () => <div data-testid="credential-form-dialog" />,
 }))
@@ -50,7 +48,7 @@ describe('ProviderSection', () => {
     expect(screen.getByText('Embedding')).toBeInTheDocument()
   })
 
-  it('gives configured providers a restrained green status', () => {
+  it('keeps configured providers on a neutral surface with a semantic status', () => {
     const credential = {
       id: 'credential:1',
       name: 'OpenAI Config',
@@ -63,12 +61,10 @@ describe('ProviderSection', () => {
     } as Credential
     const { container } = renderSection(makeProvider(), [credential])
     expect(screen.getByText('apiKeys.configured')).toBeInTheDocument()
-    expect(container.querySelector('section')).toHaveClass('bg-emerald-50/50')
+    expect(container.querySelector('section')).toHaveClass('bg-card', 'rounded-[8px]')
   })
 
   it('renders providers the frontend has never seen, with a fallback icon', () => {
-    // "Zero frontend edits to add a provider": a brand-new provider with a
-    // brand-new modality must render (raw label + generic icon), not break.
     const { container } = renderSection(
       makeProvider({
         name: 'newprovider',
@@ -78,7 +74,6 @@ describe('ProviderSection', () => {
     )
     expect(screen.getByText('Brand New Provider')).toBeInTheDocument()
     expect(screen.getByText('holograms')).toBeInTheDocument()
-    // The unknown modality badge still carries an icon (the fallback one)
     const badges = container.querySelectorAll('svg')
     expect(badges.length).toBeGreaterThanOrEqual(2)
   })

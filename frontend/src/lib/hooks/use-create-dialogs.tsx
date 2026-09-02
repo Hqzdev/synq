@@ -6,7 +6,7 @@ import { CreateNotebookDialog } from '@/components/notebooks/CreateNotebookDialo
 import { GeneratePodcastDialog } from '@/components/podcasts/GeneratePodcastDialog'
 
 interface CreateDialogsContextType {
-  openSourceDialog: () => void
+  openSourceDialog: (files?: File[]) => void
   openNotebookDialog: () => void
   openPodcastDialog: () => void
 }
@@ -15,10 +15,18 @@ const CreateDialogsContext = createContext<CreateDialogsContextType | null>(null
 
 export function CreateDialogsProvider({ children }: { children: ReactNode }) {
   const [sourceDialogOpen, setSourceDialogOpen] = useState(false)
+  const [sourceDialogFiles, setSourceDialogFiles] = useState<File[]>([])
   const [notebookDialogOpen, setNotebookDialogOpen] = useState(false)
   const [podcastDialogOpen, setPodcastDialogOpen] = useState(false)
 
-  const openSourceDialog = useCallback(() => setSourceDialogOpen(true), [])
+  const openSourceDialog = useCallback((files: File[] = []) => {
+    setSourceDialogFiles(files)
+    setSourceDialogOpen(true)
+  }, [])
+  const handleSourceDialogOpenChange = useCallback((open: boolean) => {
+    setSourceDialogOpen(open)
+    if (!open) setSourceDialogFiles([])
+  }, [])
   const openNotebookDialog = useCallback(() => setNotebookDialogOpen(true), [])
   const openPodcastDialog = useCallback(() => setPodcastDialogOpen(true), [])
 
@@ -31,7 +39,7 @@ export function CreateDialogsProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-      <AddSourceDialog open={sourceDialogOpen} onOpenChange={setSourceDialogOpen} />
+      <AddSourceDialog open={sourceDialogOpen} onOpenChange={handleSourceDialogOpenChange} droppedFiles={sourceDialogFiles} />
       <CreateNotebookDialog open={notebookDialogOpen} onOpenChange={setNotebookDialogOpen} />
       <GeneratePodcastDialog open={podcastDialogOpen} onOpenChange={setPodcastDialogOpen} />
     </CreateDialogsContext.Provider>

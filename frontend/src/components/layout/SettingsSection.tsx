@@ -22,7 +22,7 @@ export function SettingsSection({
   return (
     <section
       className={cn(
-        'grid gap-5 border-b border-border/80 py-6 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-10',
+        'grid gap-5 rounded-[8px] border border-border bg-card p-5 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-10',
         className
       )}
     >

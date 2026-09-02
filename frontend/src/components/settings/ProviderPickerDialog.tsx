@@ -74,7 +74,7 @@ export function ProviderPickerDialog({
               <button
                 key={provider.name}
                 type="button"
-                className="group flex min-h-24 flex-col justify-between gap-3 border border-border/80 bg-card p-4 text-left transition-colors hover:border-primary/35 hover:bg-accent/50"
+                className="group flex min-h-24 flex-col justify-between gap-3 rounded-[8px] border border-border/80 bg-card p-4 text-left transition-colors hover:border-foreground/35 hover:bg-accent"
                 onClick={() => selectProvider(provider)}
               >
                 <span className="flex w-full items-center justify-between gap-3 text-sm font-semibold">

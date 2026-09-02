@@ -1,8 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { AppShell } from '@/components/layout/AppShell'
-import { PageHeader } from '@/components/layout/PageHeader'
+import { SettingsPageLayout } from '@/components/layout/SettingsPageLayout'
 import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -24,7 +23,6 @@ import {
   ProviderPickerDialog,
   ProviderSection,
 } from '@/components/settings'
-import { AdminNavigation } from '@/components/admin/AdminNavigation'
 
 export default function ApiKeysPage() {
   const { t } = useTranslation()
@@ -85,26 +83,17 @@ export default function ApiKeysPage() {
 
   if (isLoading) {
     return (
-      <AppShell>
-        <div className="flex items-center justify-center min-h-[60vh]">
+      <SettingsPageLayout title={t('simpleUi.admin.ai')} description={t('simpleUi.admin.aiDescription')}>
+        <div className="settings-page-loading">
           <LoadingSpinner size="lg" />
         </div>
-      </AppShell>
+      </SettingsPageLayout>
     )
   }
 
   return (
-    <AppShell>
-      <div className="flex-1 overflow-y-auto">
-        <div className="workspace-content space-y-6 !pt-12">
-          <AdminNavigation />
-          <PageHeader
-            title={t('simpleUi.admin.ai')}
-            description={t('simpleUi.admin.aiDescription')}
-            className="pt-2"
-          />
-
-          {!encryptionReady && (
+    <SettingsPageLayout title={t('simpleUi.admin.ai')} description={t('simpleUi.admin.aiDescription')}>
+      {!encryptionReady && (
             <Alert className="border-destructive/30 bg-destructive-tint">
               <ShieldAlert className="h-4 w-4 text-destructive" />
               <AlertTitle className="text-destructive">{t('apiKeys.encryptionRequired')}</AlertTitle>
@@ -114,11 +103,11 @@ export default function ApiKeysPage() {
                 </code>
               </AlertDescription>
             </Alert>
-          )}
+      )}
 
-          {encryptionReady && <MigrationBanner providersToMigrate={providersToMigrate} />}
+      {encryptionReady && <MigrationBanner providersToMigrate={providersToMigrate} />}
 
-          {models && defaults && (
+      {models && defaults && (
             <details className="rounded-lg border border-border/80">
               <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
                 {t('navigation.advanced')}
@@ -127,15 +116,15 @@ export default function ApiKeysPage() {
                 <DefaultModelSelectors models={models} defaults={defaults} />
               </div>
             </details>
-          )}
+      )}
 
-          {providersError ? (
+      {providersError ? (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>{t('apiKeys.providersLoadFailed')}</AlertTitle>
               <AlertDescription>{t('apiKeys.providersLoadFailedDescription')}</AlertDescription>
             </Alert>
-          ) : (
+      ) : (
             <div className="space-y-3">
               {availableProviders.length > 0 ? (
                 <div className="flex justify-end">
@@ -162,14 +151,14 @@ export default function ApiKeysPage() {
                 />
               ))}
               {configuredProviders.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
+                <div className="rounded-[8px] border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
                   {t('simpleUi.ask.notReadyOwner')}
                 </div>
               ) : null}
             </div>
-          )}
+      )}
 
-          <div className="border-t pt-4">
+      <div className="border-t pt-4">
             <a
               href="https://github.com/Hqzdev/synq/blob/main/docs/5-CONFIGURATION/ai-providers.md"
               target="_blank"
@@ -178,8 +167,6 @@ export default function ApiKeysPage() {
             >
               {t('apiKeys.learnMore')}
             </a>
-          </div>
-        </div>
       </div>
       <ProviderPickerDialog
         open={providerPickerOpen}
@@ -196,6 +183,6 @@ export default function ApiKeysPage() {
           provider={selectedProvider.name}
         />
       ) : null}
-    </AppShell>
+    </SettingsPageLayout>
   )
 }

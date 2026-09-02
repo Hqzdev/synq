@@ -25,7 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="flex flex-1 items-center justify-center overflow-y-auto p-6">
           <Card className="w-full max-w-lg">
             <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
-              <span className="flex size-12 items-center justify-center rounded-[12px] bg-brand-soft text-brand-violet">
+              <span className="flex size-12 items-center justify-center rounded-[8px] bg-muted text-foreground">
                 <ShieldAlert className="h-5 w-5" />
               </span>
               <div className="space-y-2">

@@ -32,6 +32,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useTranslation } from '@/lib/hooks/use-translation'
 import type { TFunction } from 'i18next'
@@ -83,6 +84,8 @@ const getSTATUS_META = (t: TFunction): Record<
     className: 'bg-muted text-muted-foreground border-transparent',
   },
 })
+
+const EMPTY_NOTEBOOK_VALUE = '__synq-empty-notebook__'
 
 function StatusBadge({ status }: { status?: EpisodeStatus | null }) {
   const { t } = useTranslation()
@@ -227,17 +230,15 @@ export function EpisodeCard({ episode, onDelete, deleting, onRetry, retrying, no
               {t('podcasts.profile')}: {episode.episode_profile?.name || t('common.unknown')}
               {createdLabel ? ` • ${createdLabel}` : ''}
             </p>
-            <select
-              className="h-8 max-w-xs rounded-md border bg-background px-2 text-xs"
-              value={episode.notebook_id ?? ''}
-              onChange={(event) =>
-                void onNotebookChange(episode.id, event.target.value || null)
-              }
-              aria-label={t('podcasts.selectNotebook')}
-            >
-              <option value="">{t('podcasts.selectNotebook')}</option>
-              {notebooks.map((notebook) => <option key={notebook.id} value={notebook.id}>{notebook.name}</option>)}
-            </select>
+            <Select value={episode.notebook_id ?? EMPTY_NOTEBOOK_VALUE} onValueChange={(value) => void onNotebookChange(episode.id, value === EMPTY_NOTEBOOK_VALUE ? null : value)}>
+              <SelectTrigger size="sm" className="max-w-xs text-xs" aria-label={t('podcasts.selectNotebook')}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={EMPTY_NOTEBOOK_VALUE}>{t('podcasts.selectNotebook')}</SelectItem>
+                {notebooks.map((notebook) => <SelectItem key={notebook.id} value={notebook.id}>{notebook.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
           </div>
           <div className="flex items-center gap-2">
             <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>

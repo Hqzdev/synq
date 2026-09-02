@@ -7,6 +7,7 @@ import { ListChecks, Loader2 } from '@/components/icons'
 import { AppShell } from '@/components/layout/AppShell'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Badge } from '@/components/ui/badge'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useAiTasks } from '@/lib/hooks/use-ai-tasks'
 import { useNotebooks } from '@/lib/hooks/use-notebooks'
 import { useTranslation } from '@/lib/hooks/use-translation'
@@ -30,24 +31,24 @@ export default function AiActivityPage() {
           <PageHeader title={t('aiActivity.title')} description={t('aiActivity.description')} />
           <div className="grid gap-3 sm:grid-cols-3">
             <Filter value={notebookId} onChange={setNotebookId} label={t('aiActivity.allNotebooks')}>
-              {notebooks.map((notebook) => <option key={notebook.id} value={notebook.id}>{notebook.name}</option>)}
+              {notebooks.map((notebook) => <SelectItem key={notebook.id} value={notebook.id}>{notebook.name}</SelectItem>)}
             </Filter>
             <Filter value={action} onChange={setAction} label={t('aiActivity.allActions')}>
-              <option value="summary.generate">{t('aiActivity.summary')}</option>
-              <option value="summary.regenerate">{t('aiActivity.regeneration')}</option>
-              <option value="summary.accept">summary.accept</option>
-              <option value="note.trash">note.trash</option>
-              <option value="note.restore">note.restore</option>
-              <option value="note.revision.restore">note.revision.restore</option>
-              <option value="source.process">{t('aiActivity.sourceProcessing')}</option>
-              <option value="source.transform">source.transform</option>
-              <option value="podcast.generate">{t('aiActivity.podcast')}</option>
+              <SelectItem value="summary.generate">{t('aiActivity.summary')}</SelectItem>
+              <SelectItem value="summary.regenerate">{t('aiActivity.regeneration')}</SelectItem>
+              <SelectItem value="summary.accept">summary.accept</SelectItem>
+              <SelectItem value="note.trash">note.trash</SelectItem>
+              <SelectItem value="note.restore">note.restore</SelectItem>
+              <SelectItem value="note.revision.restore">note.revision.restore</SelectItem>
+              <SelectItem value="source.process">{t('aiActivity.sourceProcessing')}</SelectItem>
+              <SelectItem value="source.transform">source.transform</SelectItem>
+              <SelectItem value="podcast.generate">{t('aiActivity.podcast')}</SelectItem>
             </Filter>
             <Filter value={status} onChange={setStatus} label={t('aiActivity.allStatuses')}>
-              <option value="queued">{t('aiActivity.queued')}</option>
-              <option value="running">{t('aiActivity.running')}</option>
-              <option value="completed">{t('aiActivity.completed')}</option>
-              <option value="failed">{t('aiActivity.failed')}</option>
+              <SelectItem value="queued">{t('aiActivity.queued')}</SelectItem>
+              <SelectItem value="running">{t('aiActivity.running')}</SelectItem>
+              <SelectItem value="completed">{t('aiActivity.completed')}</SelectItem>
+              <SelectItem value="failed">{t('aiActivity.failed')}</SelectItem>
             </Filter>
           </div>
           {isLoading ? (
@@ -98,9 +99,14 @@ interface FilterProps {
 
 function Filter({ value, onChange, label, children }: FilterProps) {
   return (
-    <select className="h-10 rounded-md border bg-background px-3 text-sm" value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
-      <option value="">{label}</option>
-      {children}
-    </select>
+    <Select value={value || 'all'} onValueChange={(nextValue) => onChange(nextValue === 'all' ? '' : nextValue)}>
+      <SelectTrigger className="w-full" aria-label={label}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="all">{label}</SelectItem>
+        {children}
+      </SelectContent>
+    </Select>
   )
 }

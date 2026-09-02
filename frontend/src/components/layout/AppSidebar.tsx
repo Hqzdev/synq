@@ -6,15 +6,14 @@ import type { TFunction } from 'i18next'
 
 import { BrandMark } from '@/components/brand/BrandLogo'
 import {
-  Book,
+  BookOpen,
+  ChartNoAxesCombined,
   ChevronLeft,
-  FileText,
+  FolderOpen,
+  Headphones,
   type LucideIcon,
-  ListChecks,
   Menu,
-  Mic,
-  Search,
-  Settings,
+  SlidersHorizontal,
 } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -30,11 +29,10 @@ interface NavigationItem {
 }
 
 const getPrimaryNavigation = (t: TFunction): NavigationItem[] => [
-  { name: t('simpleUi.navigation.materials'), href: '/sources', icon: FileText },
-  { name: t('simpleUi.navigation.notebooks'), href: '/notebooks', icon: Book },
-  { name: t('navigation.ask'), href: '/search', icon: Search },
-  { name: t('navigation.podcasts'), href: '/podcasts', icon: Mic },
-  { name: t('aiActivity.title'), href: '/ai-activity', icon: ListChecks },
+  { name: t('simpleUi.navigation.materials'), href: '/sources', icon: FolderOpen },
+  { name: t('simpleUi.navigation.notebooks'), href: '/notebooks', icon: BookOpen },
+  { name: t('navigation.podcasts'), href: '/podcasts', icon: Headphones },
+  { name: t('aiActivity.title'), href: '/ai-activity', icon: ChartNoAxesCombined },
 ]
 
 interface AppSidebarProps {
@@ -94,7 +92,7 @@ export function AppSidebar({ mobileOpen = false, onMobileClose = () => undefined
     <TooltipProvider delayDuration={0}>
       <aside
         className={cn(
-          'app-sidebar app-sidebar-mobile flex h-full flex-col border-r transition-[width] duration-200',
+          'app-sidebar app-sidebar-mobile flex h-full flex-col transition-[width] duration-200',
           isCollapsed ? 'w-16' : 'w-[266px]'
         )}
         data-open={mobileOpen}
@@ -140,10 +138,8 @@ export function AppSidebar({ mobileOpen = false, onMobileClose = () => undefined
             {primaryNavigation.map((item) => renderNavigationLink(item, pathname?.startsWith(item.href) || false))}
           </div>
 
-          <div className="synq-sidebar-divider" />
-
           {renderNavigationLink(
-            { name: t('navigation.settings'), href: '/settings', icon: Settings },
+            { name: t('navigation.settings'), href: '/settings', icon: SlidersHorizontal },
             settingsActive
           )}
         </nav>
@@ -157,7 +153,7 @@ export function AppSidebar({ mobileOpen = false, onMobileClose = () => undefined
                 aria-current={profileActive ? 'page' : undefined}
                 className={cn('synq-sidebar-profile-link', isCollapsed && 'justify-center px-0', profileActive && 'is-active')}
               >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-brand-soft text-xs font-semibold text-brand-violet">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-secondary text-xs font-semibold text-foreground">
                   {profileInitial}
                 </span>
                 {!isCollapsed ? (

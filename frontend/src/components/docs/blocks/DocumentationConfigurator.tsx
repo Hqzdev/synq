@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { Check, Copy, RotateCcw } from 'lucide-react'
 import type { ConfiguratorBlockData } from './block-data'
 import { documentationCopy } from '@/lib/locales/documentation'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import styles from './blocks.module.css'
 
 type ConfiguratorValue = string | number | boolean
@@ -57,9 +58,14 @@ export function DocumentationConfigurator({ data }: { data: ConfiguratorBlockDat
             <label className={field.type === 'toggle' ? styles.toggleField : styles.configuratorField} key={field.key}>
               <span>{field.label}</span>
               {field.type === 'select' && (
-                <select value={String(values[field.key])} onChange={(event) => update(field.key, event.target.value)}>
-                  {field.options?.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}
-                </select>
+                <Select value={String(values[field.key]) || `__synq-empty-${field.key}`} onValueChange={(value) => update(field.key, value === `__synq-empty-${field.key}` ? '' : value)}>
+                  <SelectTrigger className={styles.configuratorSelect}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {field.options?.map((option) => <SelectItem value={option.value || `__synq-empty-${field.key}`} key={option.value}>{option.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
               )}
               {field.type === 'text' && <input type="text" value={String(values[field.key])} onChange={(event) => update(field.key, event.target.value)} />}
               {field.type === 'number' && <input type="number" value={Number(values[field.key])} onChange={(event) => update(field.key, Number(event.target.value))} />}

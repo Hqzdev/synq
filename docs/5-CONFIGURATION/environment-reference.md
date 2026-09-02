@@ -16,20 +16,32 @@ Comprehensive list of all environment variables available in Synq.
 | `FRONTEND_BIND_HOST` | No | `0.0.0.0` (in Docker) | Network interface for Next.js to bind to. Default `0.0.0.0` ensures accessibility from reverse proxies. (Replaces `HOSTNAME`, which container runtimes such as Podman override with the container/pod hostname, causing Next.js to bind to the wrong address) |
 | `API_HOST` | No | `0.0.0.0` (in Docker) | Network interface for the API (uvicorn) to bind to. Set to `::` for IPv6 dual-stack environments (listens on IPv6 and, on Linux defaults, IPv4 too) |
 | `OPEN_NOTEBOOK_MAX_UPLOAD_SIZE_MB` | No | 100 | Maximum request body size (in MB) the API will accept, enforced before auth/routing. Raise this if you need to upload larger audio/video files. A fronting reverse proxy's own limit (e.g. nginx `client_max_body_size`) still applies and should be raised to match. |
-| `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` | No | None | Public OAuth 2.0 Web Client ID used by Google Identity Services. When unset, Google Login, One Tap, and Google auth endpoints are disabled. A Client Secret is not used. |
+| `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` | No | None | Google OAuth 2.0 Web Client ID. Google sign-in is disabled unless both Google variables are set. |
+| `OPEN_NOTEBOOK_GOOGLE_CLIENT_SECRET` | No | None | Google OAuth 2.0 Client Secret used only by the API to exchange an authorization code. Keep it out of source control and browser-visible configuration. |
+| `OPEN_NOTEBOOK_GITHUB_CLIENT_ID` | No | None | GitHub OAuth App Client ID used for GitHub sign-in. GitHub sign-in is disabled unless both GitHub variables are set. |
+| `OPEN_NOTEBOOK_GITHUB_CLIENT_SECRET` | No | None | GitHub OAuth App Client Secret used only by the API to exchange an OAuth code. Keep it out of source control and browser-visible configuration. |
 
 > **Important**: `OPEN_NOTEBOOK_ENCRYPTION_KEY` is required for storing AI provider credentials via the Settings UI. Without it, you cannot save credentials. If you change or lose this key, all stored credentials become unreadable.
 
 ### Google Login
 
 1. In Google Cloud Console, create an OAuth 2.0 Client ID with application type **Web application**.
-2. Add every exact frontend origin to **Authorized JavaScript origins**, including scheme and port. For local development use `http://localhost:3000`.
-3. Set `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` to the public Client ID and restart the API.
-4. Do not configure or store the Client Secret. Google Login verifies ID tokens and does not request access to Google APIs.
+2. Add every exact redirect URI, including `http://localhost:3000/api/auth/google/callback` for local development.
+3. Set `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` and `OPEN_NOTEBOOK_GOOGLE_CLIENT_SECRET` in the API environment, then restart the API.
+4. Keep the Client Secret out of source control and never send it to the browser.
 
 Popup sign-in requires `Cross-Origin-Opener-Policy: same-origin-allow-popups` on `/login` and `/register`. The bundled Next.js frontend supplies this header. A reverse proxy must preserve it and must not replace the compatible `Referrer-Policy` header with a stricter policy that removes the origin from Google requests.
 
 For production, the authorized origin must be the public HTTPS frontend URL. If the browser calls the API cross-origin, also set `CORS_ORIGINS` to that frontend origin so credentialed session and nonce cookies work.
+
+---
+
+### GitHub Login
+
+1. In GitHub **Settings → Developer settings → OAuth Apps**, create an OAuth App.
+2. Add every exact redirect URI, including `http://localhost:3000/api/auth/github/callback` for local development and `https://operons.vercel.app/api/auth/github/callback` for production.
+3. Set `OPEN_NOTEBOOK_GITHUB_CLIENT_ID` and `OPEN_NOTEBOOK_GITHUB_CLIENT_SECRET` in the API environment, then restart the API.
+4. SYNQ requests GitHub's `user:email` scope automatically so it can use a verified email address for the account.
 
 ---
 

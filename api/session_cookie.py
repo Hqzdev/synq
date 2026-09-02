@@ -5,8 +5,10 @@ from fastapi import Request, Response
 from open_notebook.authentication.service import AuthResult
 
 SESSION_COOKIE_NAME = "open_notebook_session"
-GOOGLE_NONCE_COOKIE_NAME = "open_notebook_google_nonce"
-GOOGLE_NONCE_MAX_AGE = 600
+GOOGLE_OAUTH_COOKIE_NAME = "open_notebook_google_oauth"
+GOOGLE_OAUTH_MAX_AGE = 600
+GITHUB_OAUTH_COOKIE_NAME = "open_notebook_github_oauth"
+GITHUB_OAUTH_MAX_AGE = 600
 WEB_CLIENT_HEADER = "X-Open-Notebook-Client"
 WEB_CLIENT_HEADER_VALUE = "web"
 
@@ -40,13 +42,13 @@ def clear_session_cookie(response: Response, request: Request) -> None:
     )
 
 
-def set_google_nonce_cookie(
-    response: Response, request: Request, nonce: str
+def set_google_oauth_cookie(
+    response: Response, request: Request, oauth_state: str
 ) -> None:
     response.set_cookie(
-        key=GOOGLE_NONCE_COOKIE_NAME,
-        value=nonce,
-        max_age=GOOGLE_NONCE_MAX_AGE,
+        key=GOOGLE_OAUTH_COOKIE_NAME,
+        value=oauth_state,
+        max_age=GOOGLE_OAUTH_MAX_AGE,
         path="/api/auth/google",
         secure=_is_secure_request(request),
         httponly=True,
@@ -54,10 +56,34 @@ def set_google_nonce_cookie(
     )
 
 
-def clear_google_nonce_cookie(response: Response, request: Request) -> None:
+def clear_google_oauth_cookie(response: Response, request: Request) -> None:
     response.delete_cookie(
-        key=GOOGLE_NONCE_COOKIE_NAME,
+        key=GOOGLE_OAUTH_COOKIE_NAME,
         path="/api/auth/google",
+        secure=_is_secure_request(request),
+        httponly=True,
+        samesite="lax",
+    )
+
+
+def set_github_oauth_cookie(
+    response: Response, request: Request, oauth_state: str
+) -> None:
+    response.set_cookie(
+        key=GITHUB_OAUTH_COOKIE_NAME,
+        value=oauth_state,
+        max_age=GITHUB_OAUTH_MAX_AGE,
+        path="/api/auth/github",
+        secure=_is_secure_request(request),
+        httponly=True,
+        samesite="lax",
+    )
+
+
+def clear_github_oauth_cookie(response: Response, request: Request) -> None:
+    response.delete_cookie(
+        key=GITHUB_OAUTH_COOKIE_NAME,
+        path="/api/auth/github",
         secure=_is_secure_request(request),
         httponly=True,
         samesite="lax",

@@ -44,7 +44,7 @@ export function NotebookHeader({ notebook }: NotebookHeaderProps) {
           placeholder={t('notebooks.namePlaceholder')}
           title={notebook.name}
         />
-        <Button variant="brand" size="sm" className="notebook-summary-button" onClick={() => setShowSummaryDialog(true)}>
+        <Button size="sm" className="notebook-summary-button" onClick={() => setShowSummaryDialog(true)}>
           {t('aiSummary.create')}
         </Button>
         <DropdownMenu>

@@ -29,6 +29,13 @@ export type DocumentationSearchRecord = DocumentationArticleMetadata & {
   content: string
 }
 
+export type DocumentationSearchHit = {
+  record: DocumentationSearchRecord
+  matchedHeading?: string
+  excerpt: string
+  score: number
+}
+
 export type DocumentationAdjacent = {
   previous?: DocumentationArticleMetadata
   next?: DocumentationArticleMetadata

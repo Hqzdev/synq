@@ -1,7 +1,7 @@
 "use client"
 
 import { notFound } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Moon, Plus, Sun, Trash2, Search, Sparkles } from "@/components/icons"
 
 import { useTheme } from "@/lib/stores/theme-store"
@@ -60,13 +60,13 @@ import { Progress } from "@/components/ui/progress"
 import { Checkbox } from "@/components/ui/checkbox"
 
 const HUES = [
-  ["violet", "primary interface signal"],
-  ["gold", "file and document accent"],
-  ["plum", "video and media accent"],
-  ["mauve", "audio accent"],
-  ["sage", "neutral metadata"],
-  ["slate", "external evidence"],
-  ["clay", "warning and degraded states"],
+  ["gold", "document type accent"],
+  ["plum", "video type accent"],
+  ["mauve", "audio type accent"],
+  ["sage", "web type accent"],
+  ["slate", "external evidence accent"],
+  ["clay", "warning state"],
+  ["violet", "AI type accent"],
 ] as const
 
 const TYPE_HUES = [
@@ -106,8 +106,8 @@ const SHADOWS = [
 
 const RADII = [
   ["--radius-sm", "4px — compact indicators"],
-  ["--radius-md", "6px — controls and inputs"],
-  ["--radius-lg", "12px — cards and panels"],
+  ["--radius-md", "8px — controls and inputs"],
+  ["--radius-lg", "8px — cards and panels"],
   ["--radius-xl", "12px — overlays"],
 ] as const
 
@@ -136,18 +136,23 @@ function Swatch({ varName, label }: { varName: string; label: string }) {
 
 function Sheet() {
   const [progress] = useState(62)
+  const [isThemeReady, setIsThemeReady] = useState(false)
   const { isDark, setTheme } = useTheme()
 
+  useEffect(() => {
+    setIsThemeReady(true)
+  }, [])
+
   return (
-    <div className="overflow-x-hidden bg-background p-5 text-foreground sm:p-8">
+    <div data-workspace-root className="overflow-x-hidden bg-background p-5 text-foreground sm:p-8">
       <header className="mb-2 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight">
-            Terminal Sunrise — design foundation
+            SYNQ documentation — design foundation
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            paper canvas · graphite structure · violet signals · color stays
-            rationed · popovers own the one structural shadow
+            neutral canvas · graphite structure · semantic color only ·
+            overlays own the one structural shadow
           </p>
         </div>
         <Button
@@ -156,7 +161,7 @@ function Sheet() {
           aria-label="Toggle theme"
           onClick={() => setTheme(isDark ? "light" : "dark")}
         >
-          {isDark ? <Sun /> : <Moon />}
+          {isThemeReady && isDark ? <Sun /> : <Moon />}
         </Button>
       </header>
 
@@ -291,7 +296,7 @@ function Sheet() {
 
       <SectionTitle>Buttons</SectionTitle>
       <div className="flex flex-wrap items-center gap-3">
-        <Button variant="brand">
+        <Button>
           <Plus /> New source
         </Button>
         <Button variant="secondary">Secondary</Button>
@@ -362,7 +367,7 @@ function Sheet() {
           <TabsTrigger value="chat">Chat</TabsTrigger>
         </TabsList>
         <TabsContent value="content" className="pt-3 text-sm text-muted-foreground">
-          Underline tabs — the active one carries a violet spine.
+          Underline tabs use the primary text color for the active state.
         </TabsContent>
         <TabsContent value="insights" className="pt-3 text-sm text-muted-foreground">
           Insights use the same restrained interface signal.

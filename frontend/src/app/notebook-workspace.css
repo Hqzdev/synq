@@ -49,7 +49,7 @@
 }
 
 .notebook-context-tabs [role="tab"]:nth-child(1) svg {
-  color: var(--workspace-violet);
+  color: var(--workspace-blue);
 }
 
 .notebook-context-tabs [role="tab"]:nth-child(2) svg {
@@ -66,7 +66,7 @@
 
 .notebook-context-tabs [role="tab"][data-state="active"] {
   background: transparent;
-  color: var(--workspace-violet);
+  color: var(--workspace-ink);
   box-shadow: none;
 }
 
@@ -77,7 +77,7 @@
   left: 0;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: currentColor;
+  background: var(--workspace-ink);
   content: "";
 }
 
@@ -107,25 +107,22 @@
 .notebook-summary-button {
   height: 36px;
   padding: 0 14px;
-  border: 1px solid color-mix(in srgb, var(--workspace-violet) 76%, white);
+  border: 1px solid var(--workspace-ink);
   border-radius: 8px;
-  background: linear-gradient(115deg, var(--workspace-violet), color-mix(in srgb, var(--workspace-violet) 82%, black));
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 6px 16px color-mix(in srgb, var(--workspace-violet) 20%, transparent);
-  color: #fff;
+  background: var(--workspace-ink);
+  box-shadow: none;
+  color: var(--synq-inverse);
   font-weight: 650;
   letter-spacing: -0.01em;
-  transition: background 150ms ease, box-shadow 150ms ease, transform 100ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .notebook-summary-button:hover {
-  background: linear-gradient(115deg, color-mix(in srgb, var(--workspace-violet) 92%, white), color-mix(in srgb, var(--workspace-violet) 88%, black));
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 9px 20px color-mix(in srgb, var(--workspace-violet) 25%, transparent);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--workspace-ink) 86%, var(--workspace-bg));
 }
 
 .notebook-summary-button:active {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 4px 10px color-mix(in srgb, var(--workspace-violet) 18%, transparent);
-  transform: translateY(0);
+  background: var(--workspace-ink);
 }
 
 .notebook-topbar-menu {
@@ -141,7 +138,7 @@
 .notebook-topbar-menu[data-state="open"] {
   border-color: var(--workspace-line);
   background: var(--workspace-surface);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--workspace-ink) 8%, transparent);
+  box-shadow: none;
   color: var(--workspace-ink);
 }
 
@@ -200,19 +197,6 @@
   align-items: center;
   gap: 6px;
   color: var(--workspace-muted);
-}
-
-.research-note-picker select {
-  width: min(100%, 260px);
-  height: 30px;
-  padding: 0 24px 0 8px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--workspace-muted);
-  font-size: 11px;
-  text-overflow: ellipsis;
 }
 
 .research-note-actions button {
@@ -312,7 +296,7 @@
   padding: 0 12px;
   border: 1px solid var(--workspace-line);
   border-radius: 8px;
-  color: var(--workspace-violet);
+  color: var(--workspace-ink);
 }
 
 .research-note-footer {
@@ -340,7 +324,7 @@
 }
 
 .citation-row:hover {
-  background: color-mix(in srgb, var(--workspace-violet) 7%, transparent);
+  background: var(--workspace-surface);
 }
 
 .citation-row > span {
@@ -348,9 +332,9 @@
   width: 24px;
   height: 24px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--workspace-violet) 42%, transparent);
+  border: 1px solid var(--workspace-line);
   border-radius: 6px;
-  color: var(--workspace-violet);
+  color: var(--workspace-ink);
   font-family: var(--font-geist-mono);
   font-size: 10px;
 }
@@ -380,7 +364,7 @@
   width: 66px;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: var(--workspace-rose);
+  background: var(--workspace-ink);
   content: "";
 }
 
@@ -415,8 +399,8 @@
 
 .notebook-workspace-shell .synq-chat-panel .motion-enter > .shrink-0 > div {
   border-radius: 8px;
-  background: color-mix(in srgb, var(--workspace-violet) 9%, transparent);
-  color: var(--workspace-violet);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
 }
 
 .notebook-workspace-shell .synq-chat-panel .motion-enter > .flex.max-w-\[88\%\] {
@@ -428,9 +412,9 @@
 }
 
 .notebook-workspace-shell .synq-chat-panel .motion-enter.justify-end > div > div {
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--workspace-violet) 11%, var(--workspace-panel));
-  color: var(--workspace-violet);
+  border-radius: 8px;
+  background: var(--workspace-surface-hover);
+  color: var(--workspace-ink);
 }
 
 .notebook-workspace-shell .synq-chat-panel .prose {
@@ -453,9 +437,9 @@
   height: 20px;
   place-items: center;
   padding: 0 5px;
-  border: 1px solid color-mix(in srgb, var(--workspace-violet) 42%, transparent);
+  border: 1px solid var(--workspace-line);
   border-radius: 6px;
-  color: var(--workspace-violet);
+  color: var(--workspace-ink);
   font-family: var(--font-geist-mono);
   font-size: 10px;
   text-decoration: none;
@@ -474,7 +458,7 @@
   flex-direction: column;
   padding: 10px;
   border: 1px solid var(--workspace-line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--workspace-panel);
 }
 
@@ -515,8 +499,8 @@
   padding: 0 14px;
   border: 0;
   border-radius: 8px;
-  background: linear-gradient(115deg, #8247ff, #7136ed);
-  color: #fff;
+  background: var(--workspace-ink);
+  color: var(--synq-inverse);
   font-size: 12px;
   font-weight: 650;
 }
@@ -528,7 +512,7 @@
 
 .notebook-workspace-shell [data-slot="card"] {
   border-color: var(--workspace-line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: none;
 }
 
@@ -668,7 +652,7 @@
 }
 
 .workspace-auto-fit[data-active="true"] > span {
-  background: var(--workspace-violet);
+  background: var(--workspace-ink);
 }
 
 .workspace-auto-fit[data-active="true"] > span::after {
@@ -692,9 +676,9 @@
 
 .workspace-grid > .react-grid-placeholder {
   z-index: 1;
-  border: 1px solid color-mix(in srgb, var(--workspace-violet) 58%, transparent);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--workspace-violet) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--workspace-ink) 58%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--workspace-ink) 10%, transparent);
   opacity: 1;
 }
 
@@ -707,15 +691,15 @@
   overflow: hidden;
   flex-direction: column;
   border: 1px solid var(--workspace-line);
-  border-radius: 16px;
+  border-radius: 8px;
   background: var(--workspace-panel);
-  box-shadow: 0 2px 12px rgb(18 22 33 / 4%);
+  box-shadow: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .workspace-card-selected {
-  border-color: color-mix(in srgb, var(--workspace-violet) 55%, var(--workspace-line));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--workspace-violet) 10%, transparent), 0 8px 28px rgb(18 22 33 / 8%);
+  border-color: var(--workspace-ink);
+  box-shadow: 0 0 0 1px var(--workspace-ink);
 }
 
 .workspace-card-header {
@@ -803,7 +787,7 @@
 
 .workspace-corner-resize:focus-visible {
   border-radius: 7px;
-  outline: 2px solid color-mix(in srgb, var(--workspace-violet) 70%, transparent);
+  outline: 2px solid var(--workspace-ink);
   outline-offset: -5px;
   opacity: 1;
 }
@@ -839,30 +823,30 @@
   top: 64px;
   left: 50%;
   padding: 6px 10px;
-  border: 1px solid color-mix(in srgb, var(--workspace-violet) 25%, transparent);
+  border: 1px solid var(--workspace-ink);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--workspace-violet) 88%, black);
-  color: white;
+  background: var(--workspace-ink);
+  color: var(--synq-inverse);
   font-size: 12px;
   font-weight: 700;
   transform: translateX(-50%);
 }
 
-.workspace-add-button {
+.notebook-workspace-add-button {
   position: fixed;
   z-index: 40;
   right: 26px;
   bottom: 24px;
   width: 46px;
   height: 46px;
-  border-radius: 14px;
-  background: var(--workspace-violet);
-  color: white;
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--workspace-violet) 30%, transparent);
+  border-radius: 999px;
+  background: var(--workspace-ink);
+  color: var(--synq-inverse);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
 }
 
-.workspace-add-button:hover {
-  background: color-mix(in srgb, var(--workspace-violet) 88%, black);
+.notebook-workspace-add-button:hover {
+  background: color-mix(in srgb, var(--workspace-ink) 86%, var(--workspace-bg));
 }
 
 .workspace-window-catalog {
@@ -873,7 +857,7 @@
   width: 9px;
   height: 9px;
   border-radius: 3px;
-  background: var(--workspace-violet);
+  background: var(--workspace-ink);
 }
 
 .workspace-catalog-chat,
@@ -890,17 +874,6 @@
   gap: 10px;
   padding: 12px;
   overflow: auto;
-}
-
-.workspace-simple-panel select {
-  width: 100%;
-  min-height: 34px;
-  padding: 0 30px 0 10px;
-  border: 1px solid var(--workspace-line);
-  border-radius: 8px;
-  background: var(--workspace-bg);
-  color: var(--workspace-ink);
-  font-size: 12px;
 }
 
 .workspace-empty {
@@ -960,8 +933,8 @@
 
 .workspace-segmented button[data-active="true"] {
   background: var(--workspace-panel);
-  color: var(--workspace-violet);
-  box-shadow: 0 1px 4px rgb(18 22 33 / 8%);
+  color: var(--workspace-ink);
+  box-shadow: none;
 }
 
 .workspace-result-list > button,
@@ -994,8 +967,8 @@
   height: 23px;
   place-items: center;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--workspace-violet) 10%, transparent);
-  color: var(--workspace-violet);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
   font-family: var(--font-geist-mono);
   font-size: 10px;
 }
@@ -1064,7 +1037,7 @@
     grid-template-columns: 32px minmax(0, 1fr) 32px;
   }
 
-  .workspace-add-button {
+  .notebook-workspace-add-button {
     right: 18px;
     bottom: 18px;
   }
@@ -1098,11 +1071,6 @@
   border: 1px solid var(--workspace-line);
   border-radius: 8px;
   background: var(--workspace-surface);
-}
-
-.workspace-podcast-picker select {
-  min-width: 0;
-  flex: 1;
 }
 
 .workspace-card[data-density="compact"] .research-note-footer,

@@ -314,9 +314,9 @@ CORS_ORIGINS=https://notebook.example.com,https://admin.example.com
 
 ### Google Login
 
-Google Login is disabled unless `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` is set. Configure a Google OAuth Web Client ID and add the exact public frontend URL to **Authorized JavaScript origins**. Local development uses `http://localhost:3000`; production should use the HTTPS origin without a path.
+Google Login is disabled unless both `OPEN_NOTEBOOK_GOOGLE_CLIENT_ID` and `OPEN_NOTEBOOK_GOOGLE_CLIENT_SECRET` are set. Configure a Google OAuth Web Client and add exact redirect URIs, including `http://localhost:3000/api/auth/google/callback` for local development and the HTTPS callback URL for production.
 
-Only the public Client ID belongs in Synq. A Client Secret is not needed and must not be added to `.env`, Docker configuration, or the database. The API verifies the Google ID token audience, issuer, expiry, email verification, stable subject, and a short-lived nonce before creating the normal HttpOnly application session.
+The Client Secret belongs only in the server environment and must never be committed, sent to the browser, or stored in the database. The API verifies the authorization response state, PKCE verifier, Google ID token audience, issuer, expiry, email verification, stable subject, and a short-lived nonce before creating the normal HttpOnly application session.
 
 The Next.js login and registration routes emit `Cross-Origin-Opener-Policy: same-origin-allow-popups` and `Referrer-Policy: no-referrer-when-downgrade` for GIS popup compatibility. Preserve these headers in reverse proxies.
 

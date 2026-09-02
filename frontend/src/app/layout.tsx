@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "katex/dist/katex.min.css";
-import { themeScript } from "@/lib/theme-script";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "SYNQ",
@@ -15,10 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans"><ThemeProvider>{children}</ThemeProvider></body>
     </html>
   );
 }

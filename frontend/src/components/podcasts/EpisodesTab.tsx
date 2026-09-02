@@ -83,7 +83,7 @@ export function EpisodesTab() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="brand" onClick={() => setShowGenerateDialog(true)}>
+          <Button onClick={() => setShowGenerateDialog(true)}>
             {t('simpleUi.audio.create')}
           </Button>
           <Button

@@ -18,7 +18,6 @@ export function useAuth() {
     isCheckingAuth,
     isLoading,
     login: storeLogin,
-    googleLogin: storeGoogleLogin,
     logout: storeLogout,
     register: storeRegister,
     user,
@@ -51,12 +50,6 @@ export function useAuth() {
     return success
   }
 
-  const googleLogin = async (credential: string, currentPassword?: string) => {
-    const result = await storeGoogleLogin(credential, currentPassword)
-    if (result.status === 'success') continueToWorkspace()
-    return result
-  }
-
   const logout = async () => {
     await storeLogout()
     router.push('/login')
@@ -73,7 +66,6 @@ export function useAuth() {
     error,
     user,
     login,
-    googleLogin,
     register,
     logout,
   }

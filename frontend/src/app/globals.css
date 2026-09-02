@@ -120,52 +120,57 @@
   --font-display: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
   --radius-xl: 12px;
 }
 
 :root {
   --font-geist-sans: "SYNQ Geist", Geist, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-geist-mono: "SYNQ Geist Mono", "Geist Mono", "SFMono-Regular", Consolas, monospace;
-  --background: #ffffff;
-  --foreground: #020817;
-  --card: #ffffff;
-  --card-foreground: #020817;
-  --popover: #ffffff;
-  --popover-foreground: #020817;
-  --primary: #0c0c0c;
-  --primary-hover: #020817;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f3;
-  --secondary-foreground: #1b1b1b;
-  --muted: #f6f6f6;
-  --muted-foreground: #64748b;
-  --accent: #f3f3f3;
-  --accent-foreground: #020817;
+  --synq-canvas: #ffffff;
+  --synq-surface: #f7f7f7;
+  --synq-surface-hover: #f1f1f1;
+  --synq-border: #e7e7e7;
+  --synq-text: #181818;
+  --synq-text-secondary: #5d5d5d;
+  --synq-text-tertiary: #8b8b8b;
+  --synq-inverse: #ffffff;
+  --background: var(--synq-canvas);
+  --foreground: var(--synq-text);
+  --card: var(--synq-canvas);
+  --card-foreground: var(--synq-text);
+  --popover: var(--synq-canvas);
+  --popover-foreground: var(--synq-text);
+  --primary: var(--synq-text);
+  --primary-hover: #2b2b2b;
+  --primary-foreground: var(--synq-inverse);
+  --secondary: var(--synq-surface);
+  --secondary-foreground: var(--synq-text);
+  --muted: var(--synq-surface);
+  --muted-foreground: var(--synq-text-secondary);
+  --accent: var(--synq-surface-hover);
+  --accent-foreground: var(--synq-text);
   --destructive: #b42318;
   --danger-tint: #fff1f0;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #8247ff;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #020817;
-  --sidebar-primary: #0c0c0c;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3f3f3;
-  --sidebar-accent-foreground: #020817;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #8247ff;
+  --border: var(--synq-border);
+  --input: var(--synq-border);
+  --ring: var(--synq-text);
+  --sidebar: var(--synq-canvas);
+  --sidebar-foreground: var(--synq-text);
+  --sidebar-primary: var(--synq-text);
+  --sidebar-primary-foreground: var(--synq-inverse);
+  --sidebar-accent: var(--synq-surface-hover);
+  --sidebar-accent-foreground: var(--synq-text);
+  --sidebar-border: var(--synq-border);
+  --sidebar-ring: var(--synq-text);
   --brand-violet: #8247ff;
   --brand-magenta: #f47bff;
   --brand-orange: #ff8a3d;
   --brand-rose: #ff4fae;
   --brand-soft: #f7f2ff;
-  --brand-action-hover: #6d35d8;
-  --brand-action-foreground: #ffffff;
   --brand-gradient: linear-gradient(92deg, #8247ff 0%, #f47bff 100%);
   --brand-gradient-hover: linear-gradient(92deg, #7440e8 0%, #dd6fe8 100%);
-  --brand-action-shadow: none;
   --surface-pop-shadow: 0 8px 24px rgba(2, 8, 23, 0.08), 0 16px 48px rgba(2, 8, 23, 0.08);
   --terminal-green: #8247ff;
   --fern: var(--terminal-green);
@@ -233,37 +238,43 @@
 }
 
 .dark {
-  --background: #0c0c0c;
-  --foreground: #f8fafc;
-  --card: #141414;
-  --card-foreground: #f8fafc;
-  --popover: #181818;
-  --popover-foreground: #f8fafc;
-  --primary: #f8fafc;
+  --synq-canvas: #111111;
+  --synq-surface: #1a1a1a;
+  --synq-surface-hover: #242424;
+  --synq-border: #303030;
+  --synq-text: #f5f5f5;
+  --synq-text-secondary: #b4b4b4;
+  --synq-text-tertiary: #858585;
+  --synq-inverse: #111111;
+  --background: var(--synq-canvas);
+  --foreground: var(--synq-text);
+  --card: var(--synq-surface);
+  --card-foreground: var(--synq-text);
+  --popover: var(--synq-surface);
+  --popover-foreground: var(--synq-text);
+  --primary: var(--synq-text);
   --primary-hover: #ffffff;
-  --primary-foreground: #0c0c0c;
-  --secondary: #202020;
-  --secondary-foreground: #f8fafc;
-  --muted: #1b1b1b;
-  --muted-foreground: #a1a1aa;
-  --accent: #252525;
-  --accent-foreground: #f8fafc;
+  --primary-foreground: var(--synq-inverse);
+  --secondary: var(--synq-surface);
+  --secondary-foreground: var(--synq-text);
+  --muted: var(--synq-surface);
+  --muted-foreground: var(--synq-text-secondary);
+  --accent: var(--synq-surface-hover);
+  --accent-foreground: var(--synq-text);
   --destructive: #ff8a80;
   --danger-tint: rgba(255, 138, 128, 0.14);
-  --border: #2a2a2a;
-  --input: #3a3a3a;
-  --ring: #b99aff;
-  --sidebar: #101010;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #f8fafc;
-  --sidebar-primary-foreground: #0c0c0c;
-  --sidebar-accent: #202020;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #2a2a2a;
-  --sidebar-ring: #b99aff;
+  --border: var(--synq-border);
+  --input: var(--synq-border);
+  --ring: var(--synq-text);
+  --sidebar: var(--synq-canvas);
+  --sidebar-foreground: var(--synq-text);
+  --sidebar-primary: var(--synq-text);
+  --sidebar-primary-foreground: var(--synq-inverse);
+  --sidebar-accent: var(--synq-surface-hover);
+  --sidebar-accent-foreground: var(--synq-text);
+  --sidebar-border: var(--synq-border);
+  --sidebar-ring: var(--synq-text);
   --brand-soft: #241b33;
-  --brand-action-hover: #7040d8;
-  --brand-action-foreground: #ffffff;
   --surface-pop-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
   --terminal-green: #b99aff;
   --fern: var(--terminal-green);
@@ -303,15 +314,15 @@
   html { @apply antialiased; }
   body { @apply bg-background text-foreground; font-family: var(--font-geist-sans); letter-spacing: -0.01em; }
   button, input, textarea, select { font: inherit; }
-  ::selection { background: color-mix(in srgb, var(--brand-violet) 22%, transparent); color: var(--foreground); }
+  ::selection { background: color-mix(in srgb, var(--foreground) 18%, transparent); color: var(--foreground); }
   :root { color-scheme: light; }
   .dark { color-scheme: dark; }
   [data-radix-popper-content-wrapper] { @apply z-50; }
   .app-sidebar { background: var(--sidebar); color: var(--sidebar-foreground); border-color: var(--sidebar-border); }
   .sidebar-menu-item { transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease; }
   .sidebar-menu-item:hover { background: var(--sidebar-accent) !important; }
-  .sidebar-menu-item[data-active="true"] { background: var(--sidebar-accent); box-shadow: inset 2px 0 var(--brand-violet); color: var(--sidebar-foreground); }
-  .sidebar-menu-item[data-active="true"] svg { color: var(--brand-violet); opacity: 1; }
+  .sidebar-menu-item[data-active="true"] { background: var(--sidebar-accent); color: var(--sidebar-foreground); }
+  .sidebar-menu-item[data-active="true"] svg { color: currentColor; opacity: 1; }
   .card-hover { transition: background-color 120ms ease, border-color 120ms ease; }
   .card-hover:hover { background: var(--muted) !important; border-color: var(--border); box-shadow: none; }
   .clickable-card, .clickable-card * { cursor: pointer !important; }
@@ -323,20 +334,18 @@
   .workspace-content { width: min(1240px, 100%); margin-inline: auto; padding: 32px clamp(24px, 3vw, 40px); }
   .workspace-content-standard { width: min(1040px, 100%); }
   .workspace-content-reading { width: min(840px, 100%); }
-  .workspace-heading { color: var(--foreground); font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.029em; }
+  .workspace-heading { color: var(--foreground); font-size: 32px; font-weight: 660; line-height: 1.15; letter-spacing: -0.04em; }
   .workspace-kicker { color: var(--muted-foreground); font-family: var(--font-geist-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.055em; text-transform: uppercase; }
   .brand-gradient-text { background: var(--brand-gradient); background-clip: text; color: transparent; }
   .brand-spark { color: var(--brand-violet); }
-  .brand-action { background: var(--brand-violet); box-shadow: none; color: var(--brand-action-foreground); }
-  .brand-action:hover { background: var(--brand-action-hover); }
 }
 
 [data-workspace] h1 {
   color: var(--foreground);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.029em;
+  font-size: 32px;
+  font-weight: 660;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
 }
 
 [data-workspace] h2,

@@ -127,7 +127,9 @@ class PasswordAuthMiddleware(BaseHTTPMiddleware):
     def _is_cookie_request_allowed(self, request: Request) -> bool:
         if request.method in {"GET", "HEAD"}:
             return True
-        return request.headers.get(WEB_CLIENT_HEADER) == WEB_CLIENT_HEADER_VALUE
+        if request.headers.get(WEB_CLIENT_HEADER) == WEB_CLIENT_HEADER_VALUE:
+            return True
+        return request.headers.get("sec-fetch-site") in {"same-origin", "same-site"}
 
     def _unauthorized(
         self, detail: str, request: Optional[Request] = None

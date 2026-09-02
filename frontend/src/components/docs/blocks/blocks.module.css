@@ -389,8 +389,7 @@
   font-weight: 560;
 }
 
-.configuratorField input,
-.configuratorField select {
+.configuratorField input {
   width: 100%;
   height: 40px;
   padding: 0 11px;
@@ -403,9 +402,17 @@
   font-weight: 430;
 }
 
-.configuratorField input:focus,
-.configuratorField select:focus {
+.configuratorField input:focus {
   border-color: var(--docs-text-tertiary);
+}
+
+.configuratorSelect {
+  width: 100%;
+  height: 40px;
+  background: var(--docs-canvas);
+  color: var(--docs-text);
+  font-size: 13px;
+  font-weight: 430;
 }
 
 .configuratorField small,

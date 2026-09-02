@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { type DragEvent, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import { EmptyState } from '@/components/common/EmptyState'
@@ -8,6 +8,7 @@ import { LoadingSpinner } from '@/components/common/LoadingSpinner'
 import { FileText, LayoutGrid, Link2, List, Mic, Plus, StickyNote } from '@/components/icons'
 import { AppShell } from '@/components/layout/AppShell'
 import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useCreateDialogs } from '@/lib/hooks/use-create-dialogs'
 import { useMaterials } from '@/lib/hooks/use-materials'
 import { useModalManager } from '@/lib/hooks/use-modal-manager'
@@ -54,6 +55,8 @@ function MaterialsContent() {
   const requestedView = searchParams.get('view')
   const view: MaterialView = requestedView === 'grid' ? 'grid' : 'list'
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [isFileDragActive, setIsFileDragActive] = useState(false)
+  const dragDepthRef = useRef(0)
   const { data, isLoading, isFetching, isError, refetch } = useMaterials(category, sort)
 
   useEffect(() => {
@@ -125,6 +128,36 @@ function MaterialsContent() {
     return <Icon className="size-[18px]" />
   }
 
+  const hasFiles = (event: DragEvent<HTMLDivElement>) => Array.from(event.dataTransfer.types).includes('Files')
+
+  const handleDragEnter = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFiles(event)) return
+    event.preventDefault()
+    dragDepthRef.current += 1
+    setIsFileDragActive(true)
+  }
+
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFiles(event)) return
+    event.preventDefault()
+    event.dataTransfer.dropEffect = 'copy'
+  }
+
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFiles(event)) return
+    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1)
+    if (dragDepthRef.current === 0) setIsFileDragActive(false)
+  }
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    if (!hasFiles(event)) return
+    event.preventDefault()
+    dragDepthRef.current = 0
+    setIsFileDragActive(false)
+    const files = Array.from(event.dataTransfer.files)
+    if (files.length > 0) openSourceDialog(files)
+  }
+
   const sourceTypeLabel = (item: MaterialListItem) => {
     if (item.category === 'web') return t('sources.type.link')
     if (item.category === 'note') return t('sources.type.text')
@@ -171,11 +204,20 @@ function MaterialsContent() {
 
   return (
     <AppShell>
-      <div className="workspace-page materials-page">
+      <div className="workspace-page materials-page" onDragEnter={handleDragEnter} onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop}>
+        {isFileDragActive ? (
+          <div className="materials-drop-overlay pointer-events-none fixed inset-0 z-40 grid place-items-center bg-background/70 p-6 text-center backdrop-blur-md" aria-live="polite">
+            <div className="space-y-3">
+              <FileText className="mx-auto size-10 text-foreground" aria-hidden="true" />
+              <p className="text-lg font-semibold text-foreground">{t('simpleUi.materials.dropTitle')}</p>
+              <p className="text-sm text-muted-foreground">{t('simpleUi.materials.dropDescription')}</p>
+            </div>
+          </div>
+        ) : null}
         <header className="materials-header">
           <div className="flex items-center justify-between gap-6">
             <h1>{t('simpleUi.navigation.materials')}</h1>
-            <Button variant="brand" onClick={openSourceDialog} className="hidden sm:inline-flex">
+            <Button onClick={() => openSourceDialog()} className="hidden sm:inline-flex">
               <Plus className="size-4" />
               {t('simpleUi.navigation.addMaterial')}
             </Button>
@@ -197,14 +239,17 @@ function MaterialsContent() {
               ))}
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <select
-                className="materials-sort"
+              <Select
                 value={sort}
-                aria-label={t('simpleUi.materials.recentSort')}
-                onChange={(event) => updateParam('sort', event.target.value)}
+                onValueChange={(value) => updateParam('sort', value)}
               >
-                {sorts.map((value) => <option key={value} value={value}>{sortLabel(value)}</option>)}
-              </select>
+                <SelectTrigger className="materials-sort" aria-label={t('simpleUi.materials.recentSort')}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {sorts.map((value) => <SelectItem key={value} value={value}>{sortLabel(value)}</SelectItem>)}
+                </SelectContent>
+              </Select>
               <button
                 type="button"
                 className="materials-view-toggle"

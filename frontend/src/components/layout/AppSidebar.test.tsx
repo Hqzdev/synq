@@ -17,7 +17,7 @@ describe('AppSidebar', () => {
     expect(screen.getByText('common.appName')).toBeDefined()
     expect(screen.getByRole('link', { name: 'simpleUi.navigation.materials' })).toHaveAttribute('href', '/sources')
     expect(screen.getByRole('link', { name: 'simpleUi.navigation.notebooks' })).toHaveAttribute('href', '/notebooks')
-    expect(screen.getByRole('link', { name: 'navigation.ask' })).toHaveAttribute('href', '/search')
+    expect(screen.queryByRole('link', { name: 'navigation.ask' })).toBeNull()
     expect(screen.getByRole('link', { name: 'navigation.podcasts' })).toHaveAttribute('href', '/podcasts')
     expect(screen.getByRole('link', { name: 'navigation.settings' })).toHaveAttribute('href', '/settings')
     expect(screen.queryByText('navigation.sources')).toBeNull()

@@ -57,6 +57,27 @@ describe('DocumentationRepository', () => {
 
   it('finds provider setup guides from the lazy search index', () => {
     const results = searchDocumentation(documentationRepository.getSearchIndex(), 'OpenAI credential')
-    expect(results.map((article) => article.slug)).toContain('connect-openai')
+    expect(results.map((result) => result.record.slug)).toContain('connect-openai')
+  })
+
+  it('ranks natural-language questions and returns a useful excerpt', () => {
+    const results = searchDocumentation(
+      documentationRepository.getSearchIndex(),
+      'How do I connect my OpenAI credentials?',
+    )
+
+    expect(results[0].record.slug).toBe('connect-openai')
+    expect(results[0].excerpt).toMatch(/credentials/i)
+    expect(results[0].score).toBeGreaterThan(0)
+  })
+
+  it('removes documentation syntax from result excerpts', () => {
+    const results = searchDocumentation(
+      documentationRepository.getSearchIndex(),
+      'How are notebooks and sources organized?',
+    )
+    const result = results.find((candidate) => candidate.record.slug === 'sources-notebooks-notes')
+
+    expect(result?.excerpt).not.toMatch(/::|\{count=/)
   })
 })

@@ -42,6 +42,7 @@ describe('SetupBanner', () => {
   it('requests setup when no provider is configured', () => {
     render(<SetupBanner />)
     expect(screen.getByText('simpleUi.ask.notReadyOwner')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'simpleUi.ask.setup' }).parentElement).toHaveClass('sm:justify-between')
   })
 
   it('does not flash the setup request while credentials load', () => {

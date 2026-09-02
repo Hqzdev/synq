@@ -46,12 +46,7 @@ export function ProviderSection({
   const activeTypes = new Set<string>(providerModels.map(m => m.type))
 
   return (
-    <section className={cn(
-      'rounded-xl border px-4 py-5',
-      hasCredentials
-        ? 'border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-900/60 dark:bg-emerald-950/15'
-        : 'border-border/80 bg-card'
-    )}>
+    <section className="rounded-[8px] border border-border/80 bg-card px-4 py-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           <h2 className={cn('text-sm font-semibold capitalize', !hasCredentials && 'text-muted-foreground')}>{displayName}</h2>

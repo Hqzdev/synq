@@ -79,17 +79,4 @@ describe('auth store cookie sessions', () => {
     expect(request.headers).not.toHaveProperty('Authorization')
   })
 
-  it('returns the password confirmation state for safe Google linking', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: false,
-      status: 428,
-      json: async () => ({ code: 'google_link_password_required' }),
-    })
-    vi.stubGlobal('fetch', fetchMock)
-
-    const result = await useAuthStore.getState().googleLogin('credential')
-
-    expect(result).toEqual({ status: 'password_required' })
-    expect(useAuthStore.getState().isLoading).toBe(false)
-  })
 })
